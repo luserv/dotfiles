@@ -6,17 +6,17 @@
     <property name="screen0" type="empty">
       <property name="monitoreDP-1" type="empty">
         <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/home/kv/Pictures/IMG_2742.JPG"/>
+          <property name="last-image" type="string" value="__HOME__/Pictures/IMG_2742.JPG"/>
           <property name="image-style" type="int" value="0"/>
           <property name="backdrop-cycle-enable" type="bool" value="false"/>
         </property>
         <property name="workspace1" type="empty">
           <property name="backdrop-cycle-enable" type="bool" value="false"/>
-          <property name="last-image" type="string" value="/home/kv/Pictures/IMG_2742.JPG"/>
+          <property name="last-image" type="string" value="__HOME__/Pictures/IMG_2742.JPG"/>
         </property>
       </property>
       <property name="monitor0" type="empty">
-        <property name="image-path" type="string" value="/home/kv/Pictures/IMG_2742.JPG"/>
+        <property name="image-path" type="string" value="__HOME__/Pictures/IMG_2742.JPG"/>
         <property name="image-show" type="bool" value="true"/>
         <property name="image-style" type="int" value="0"/>
       </property>

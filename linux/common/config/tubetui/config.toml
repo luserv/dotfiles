@@ -1,6 +1,6 @@
 [session]
 asked = true
-browser = "firefox:/home/kv/.config/mozilla/firefox/79q15dlu.default-release"
+browser = "firefox:__HOME__/.config/mozilla/firefox/79q15dlu.default-release"
 cookies_file = ""
 
 [search]

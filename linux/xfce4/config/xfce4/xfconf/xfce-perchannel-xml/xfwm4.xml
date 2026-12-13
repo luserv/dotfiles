@@ -109,10 +109,10 @@
     <property name="&lt;Super&gt;Right" type="string" value="tile_right_key"/>
     <property name="&lt;Super&gt;Up" type="string" value="maximize_key"/>
     <property name="&lt;Super&gt;Down" type="string" value="hide_window_key"/>
-    <property name="&lt;Shift&gt;&lt;Super&gt;Left" type="string" value="/home/kv/.local/bin/resize-edge left"/>
-    <property name="&lt;Shift&gt;&lt;Super&gt;Right" type="string" value="/home/kv/.local/bin/resize-edge right"/>
-    <property name="&lt;Shift&gt;&lt;Super&gt;Up" type="string" value="/home/kv/.local/bin/resize-edge up"/>
-    <property name="&lt;Shift&gt;&lt;Super&gt;Down" type="string" value="/home/kv/.local/bin/resize-edge down"/>
+    <property name="&lt;Shift&gt;&lt;Super&gt;Left" type="string" value="__HOME__/.local/bin/resize-edge left"/>
+    <property name="&lt;Shift&gt;&lt;Super&gt;Right" type="string" value="__HOME__/.local/bin/resize-edge right"/>
+    <property name="&lt;Shift&gt;&lt;Super&gt;Up" type="string" value="__HOME__/.local/bin/resize-edge up"/>
+    <property name="&lt;Shift&gt;&lt;Super&gt;Down" type="string" value="__HOME__/.local/bin/resize-edge down"/>
   </property>
   <property name="default" type="empty">
     <property name="&lt;Super&gt;Left" type="string" value="tile_left_key"/>

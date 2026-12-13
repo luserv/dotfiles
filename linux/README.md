@@ -45,7 +45,7 @@ Permite usar `wlan0` como hotspot mientras el internet llega por ethernet. Al el
 
 Piezas (las tres primeras las enlaza `install-linux.sh`):
 
-- `linux/common/config/networkmanager-dmenu/config.ini`: apunta `dmenu_command` al wrapper. Contiene la ruta absoluta `/home/kv/...`; ajústala si el usuario es otro.
+- `linux/common/config/networkmanager-dmenu/config.ini`: apunta `dmenu_command` al wrapper. Usa `__HOME__`: el instalador lo sustituye por tu `$HOME`.
 - `linux/common/home/.local/share/nmdm-wrapper/rofi`: wrapper que intercepta las líneas `...:Hotspot`. Se llama `rofi` a propósito para que `networkmanager_dmenu` siga pasándole sus flags de rofi.
 - `linux/common/bin/hotspot-menu`: el submenú (requiere `rofi`, `kitty`, `qrencode`, `libnotify`).
 - `linux/system/NetworkManager/dispatcher.d/90-hotspot-forward`: reglas de `DOCKER-USER` para que Docker no descarte el reenvío del hotspot.
@@ -94,7 +94,7 @@ Notas:
 
 - `sxhkd` es necesario porque `xfsettingsd` no dispara de forma fiable los atajos con `Shift+Tab`. Hay que quitar del XML cualquier atajo `<Super><Shift>Tab`, o ambos compiten por la tecla.
 - No asignes un atajo a `Super_L` solo (por ejemplo para un menú de aplicaciones): captura la tecla y `Super+Shift+Tab` solo funciona si se aprieta Shift primero.
-- Las rutas `/home/kv/...` están fijas en `conky.desktop` y en el XML de atajos; ajústalas si el usuario es otro.
+- Los archivos que no expanden `~` ni `$HOME` (`.desktop`, XML de atajos, `lxqt/globalkeyshortcuts.conf`) llevan `__HOME__`. El instalador los **copia** con tu ruta real en vez de enlazarlos; tras editar el archivo vivo, vuelve a pasar `/home/...` a `__HOME__` antes de copiarlo al repo.
 - Tamaño del panel nuevo: se controla con `SCALE` al inicio de `modern.lua` (ahora 1.15). Si lo cambias, ajusta en `modern/conky.conf` `minimum_width` y `maximum_width` (360 × `SCALE`) y `minimum_height` (794 × `SCALE`).
 - El panel nuevo necesita conky con Lua y Cairo (`conky -v` los lista) y un compositor activo para la transparencia. Usa la interfaz `wlan0` y el sensor `coretemp`; ajústalos en `modern.lua` si tu equipo es otro.
 - Volver al panel anterior: cambia `conky.desktop` para que apunte a `~/.config/conky/conky.conf`.

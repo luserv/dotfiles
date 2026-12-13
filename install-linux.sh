@@ -64,8 +64,18 @@ wants() { [ -z "$ONLY" ] || [ "$ONLY" = "$1" ]; }
 # link_file <source> <target>
 link_file() {
   local src="$1" dst="$2"
+  # Archivos con __HOME__ (formatos sin expansion de ~ o $HOME) se copian con la ruta real.
+  local render=0
+  grep -q '__HOME__' "$src" && render=1
 
-  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+  if [ "$render" -eq 1 ] && [ -f "$dst" ] && [ ! -L "$dst" ] \
+    && [ "$(sed "s|__HOME__|$HOME|g" "$src")" = "$(cat "$dst")" ]; then
+    info "ya generado: $dst"
+    SKIPPED=$((SKIPPED + 1))
+    return 0
+  fi
+
+  if [ "$render" -eq 0 ] && [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
     info "ya enlazado: $dst"
     SKIPPED=$((SKIPPED + 1))
     return 0
@@ -84,7 +94,15 @@ link_file() {
     BACKED_UP=$((BACKED_UP + 1))
   fi
 
-  if [ "$DRY_RUN" -eq 1 ]; then
+  if [ "$render" -eq 1 ]; then
+    if [ "$DRY_RUN" -eq 1 ]; then
+      info "[dry-run] generar: $dst <- $src"
+    else
+      mkdir -p "$(dirname "$dst")"
+      sed "s|__HOME__|$HOME|g" "$src" > "$dst"
+      info "generado: $dst <- $src"
+    fi
+  elif [ "$DRY_RUN" -eq 1 ]; then
     info "[dry-run] enlazar: $dst -> $src"
   else
     mkdir -p "$(dirname "$dst")"

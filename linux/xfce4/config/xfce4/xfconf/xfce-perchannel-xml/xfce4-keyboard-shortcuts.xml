@@ -66,10 +66,10 @@
       <property name="&lt;Super&gt;&lt;Ctrl&gt;z" type="string" value="xdotool key ctrl+plus 2&gt;/dev/null || true"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;&lt;Alt&gt;z" type="string" value="xdotool key ctrl+0 2&gt;/dev/null || true"/>
       <property name="&lt;Alt&gt;Print" type="string" value="scrot -u"/>
-      <property name="&lt;Super&gt;space" type="string" value="rofi -show drun -theme /home/kv/.config/rofi/serpantinum.rasi"/>
+      <property name="&lt;Super&gt;space" type="string" value="rofi -show drun -theme __HOME__/.config/rofi/serpantinum.rasi"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;l" type="string" value="xflock4"/>
-      <property name="&lt;Super&gt;e" type="string" value="/home/kv/.local/bin/ski-max"/>
+      <property name="&lt;Super&gt;e" type="string" value="__HOME__/.local/bin/ski-max"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;e" type="string" value="nemo"/>
       <property name="&lt;Super&gt;b" type="string" value="exo-open --launch WebBrowser"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;b" type="string" value="exo-open --launch WebBrowser --private"/>
@@ -85,7 +85,7 @@
       <property name="&lt;Super&gt;&lt;Shift&gt;n" type="string" value="notify-send &apos;Test&apos; &apos;Notification test&apos;"/>
       <property name="&lt;Super&gt;c" type="string" value="omarchy-copy"/>
       <property name="&lt;Super&gt;v" type="string" value="omarchy-paste"/>
-      <property name="&lt;Super&gt;Tab" type="string" value="/home/kv/.local/bin/ws-cycle next">
+      <property name="&lt;Super&gt;Tab" type="string" value="__HOME__/.local/bin/ws-cycle next">
         <property name="enabled" type="bool" value="true"/>
       </property>
       <property name="&lt;Super&gt;1" type="empty">
@@ -124,25 +124,25 @@
       <property name="&lt;Primary&gt;&lt;Shift&gt;c" type="string" value="omarchy-copy"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;x" type="string" value="omarchy-cut"/>
       <property name="&lt;Super&gt;w" type="string" value="wmctrl -c :ACTIVE:"/>
-      <property name="XF86AudioRaiseVolume" type="string" value="/home/kv/.local/bin/volume-notify up"/>
-      <property name="XF86AudioLowerVolume" type="string" value="/home/kv/.local/bin/volume-notify down"/>
-      <property name="Print" type="string" value="/home/kv/.local/bin/xfce-capture-screenshot fullscreen"/>
-      <property name="&lt;Super&gt;Print" type="string" value="/home/kv/.local/bin/xfce-capture-screenshot region"/>
-      <property name="&lt;Primary&gt;Print" type="string" value="/home/kv/.local/bin/xfce-capture-screenshot window"/>
+      <property name="XF86AudioRaiseVolume" type="string" value="__HOME__/.local/bin/volume-notify up"/>
+      <property name="XF86AudioLowerVolume" type="string" value="__HOME__/.local/bin/volume-notify down"/>
+      <property name="Print" type="string" value="__HOME__/.local/bin/xfce-capture-screenshot fullscreen"/>
+      <property name="&lt;Super&gt;Print" type="string" value="__HOME__/.local/bin/xfce-capture-screenshot region"/>
+      <property name="&lt;Primary&gt;Print" type="string" value="__HOME__/.local/bin/xfce-capture-screenshot window"/>
       <property name="&lt;Super&gt;Shift&lt;Print&gt;" type="string" value="flameshot gui"/>
-      <property name="XF86AudioMute" type="string" value="/home/kv/.local/bin/volume-notify mute"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;Left" type="string" value="/home/kv/.local/bin/tile-third left"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;Right" type="string" value="/home/kv/.local/bin/tile-third right"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;Up" type="string" value="/home/kv/.local/bin/tile-third top"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;Down" type="string" value="/home/kv/.local/bin/tile-third bottom"/>
-      <property name="&lt;Super&gt;Left" type="string" value="/home/kv/.local/bin/tile-third left 2"/>
-      <property name="&lt;Super&gt;Right" type="string" value="/home/kv/.local/bin/tile-third right 2"/>
-      <property name="&lt;Super&gt;Up" type="string" value="/home/kv/.local/bin/tile-third top 2"/>
-      <property name="&lt;Super&gt;Down" type="string" value="/home/kv/.local/bin/tile-third bottom 2"/>
-      <property name="&lt;Super&gt;&lt;Alt&gt;u" type="string" value="/home/kv/.local/bin/tile-third top-left"/>
-      <property name="&lt;Super&gt;&lt;Alt&gt;i" type="string" value="/home/kv/.local/bin/tile-third top-right"/>
-      <property name="&lt;Super&gt;&lt;Alt&gt;j" type="string" value="/home/kv/.local/bin/tile-third bottom-left"/>
-      <property name="&lt;Super&gt;&lt;Alt&gt;k" type="string" value="/home/kv/.local/bin/tile-third bottom-right"/>
+      <property name="XF86AudioMute" type="string" value="__HOME__/.local/bin/volume-notify mute"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;Left" type="string" value="__HOME__/.local/bin/tile-third left"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;Right" type="string" value="__HOME__/.local/bin/tile-third right"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;Up" type="string" value="__HOME__/.local/bin/tile-third top"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;Down" type="string" value="__HOME__/.local/bin/tile-third bottom"/>
+      <property name="&lt;Super&gt;Left" type="string" value="__HOME__/.local/bin/tile-third left 2"/>
+      <property name="&lt;Super&gt;Right" type="string" value="__HOME__/.local/bin/tile-third right 2"/>
+      <property name="&lt;Super&gt;Up" type="string" value="__HOME__/.local/bin/tile-third top 2"/>
+      <property name="&lt;Super&gt;Down" type="string" value="__HOME__/.local/bin/tile-third bottom 2"/>
+      <property name="&lt;Super&gt;&lt;Alt&gt;u" type="string" value="__HOME__/.local/bin/tile-third top-left"/>
+      <property name="&lt;Super&gt;&lt;Alt&gt;i" type="string" value="__HOME__/.local/bin/tile-third top-right"/>
+      <property name="&lt;Super&gt;&lt;Alt&gt;j" type="string" value="__HOME__/.local/bin/tile-third bottom-left"/>
+      <property name="&lt;Super&gt;&lt;Alt&gt;k" type="string" value="__HOME__/.local/bin/tile-third bottom-right"/>
       <property name="&lt;Super&gt;j" type="string" value="wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;exclam" type="string" value="move-window-to-workspace 1"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;at" type="string" value="move-window-to-workspace 2"/>
@@ -155,8 +155,8 @@
       <property name="&lt;Super&gt;&lt;Shift&gt;parenleft" type="string" value="move-window-to-workspace 9"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;parenright" type="string" value="move-window-to-workspace 10"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;n" type="string" value="networkmanager_dmenu"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;q" type="string" value="/home/kv/.config/conky/ws-notify.sh"/>
-      <property name="&lt;Super&gt;&lt;Shift&gt;q" type="string" value="/home/kv/.local/bin/power-menu"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;q" type="string" value="__HOME__/.config/conky/ws-notify.sh"/>
+      <property name="&lt;Super&gt;&lt;Shift&gt;q" type="string" value="__HOME__/.local/bin/power-menu"/>
       <property name="&lt;Super&gt;Return" type="string" value="kitty"/>
     </property>
   </property>

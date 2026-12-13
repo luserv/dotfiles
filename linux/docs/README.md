@@ -32,6 +32,6 @@ La parte de Windows (`terminal.ps1`, `scripts/`) está documentada en el `readme
 ## Convenciones
 
 - Los textos para el usuario van en español neutro; los comentarios de código y los nombres de scripts, en inglés.
-- Algunas rutas están fijas a `/home/kv` (autostart de Conky y XML de atajos). Ajústalas si el usuario es otro.
+- Los archivos sin expansión de `$HOME` llevan `__HOME__` y el instalador los copia con tu ruta real (ver `linux/README.md`).
 - Antes de cada commit que agregue archivos, ejecuta `linux/scan-secrets.sh` sobre ellos.
 - Los atajos viven en `linux/xfce4/config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`; no se editan a mano en la máquina sin sincronizar el repo después.
