@@ -14,7 +14,7 @@ Tienes 11 workspaces. Esta página explica cómo se navega entre ellos y por qu�
 
 ## `ws-cycle`
 
-`linux/bin/ws-cycle next|prev` salta solo entre los workspaces que tienen ventanas, más el actual, y da la vuelta en los extremos.
+`linux/common/bin/ws-cycle next|prev` salta solo entre los workspaces que tienen ventanas, más el actual, y da la vuelta en los extremos.
 
 - Las ventanas "pegadas" a todos los workspaces (paneles, fondo, el propio conky) no cuentan: `wmctrl` las reporta con escritorio `-1`.
 - Si solo el workspace actual tiene ventanas, no hace nada.
@@ -37,7 +37,7 @@ Por qué no se hace con XFCE: `xfsettingsd` registra el atajo `<Super><Shift>Tab
 
 ## Notificación de estado
 
-`linux/config/conky/ws-notify.sh` abre una notificación de 3 segundos que lista solo los workspaces con ventanas (con su cantidad) y el actual, marcado con `▶`.
+`linux/common/config/conky/ws-notify.sh` abre una notificación de 3 segundos que lista solo los workspaces con ventanas (con su cantidad) y el actual, marcado con `▶`.
 
 ## En el panel de Conky
 

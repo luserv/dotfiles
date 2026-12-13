@@ -73,8 +73,8 @@ Si tras 4 o 5 cambios rápidos seguidos la respuesta se queda esperando, el comp
 Si `git ls-tree HEAD ruta` muestra `100644` en un script, el instalador lo enlazará sin permiso. Corrígelo antes de subir:
 
 ```bash
-chmod +x linux/bin/mi-script
-git update-index --chmod=+x linux/bin/mi-script
+chmod +x linux/common/bin/mi-script
+git update-index --chmod=+x linux/common/bin/mi-script
 git commit --amend --no-edit   # solo si el commit aún no se pushó
 ```
 

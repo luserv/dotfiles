@@ -42,8 +42,8 @@ Dependencias de la parte de escritorio documentada aquí: `conky` (con Lua y Cai
 
 ## Agregar un archivo nuevo
 
-1. Copia el archivo a la ruta espejo dentro de `linux/` (por ejemplo `~/.config/foo/foo.conf` va en `linux/config/foo/foo.conf`).
-2. Ejecuta `linux/scan-secrets.sh linux/config/foo` y revisa cada coincidencia.
+1. Copia el archivo a la ruta espejo dentro de `linux/` (por ejemplo `~/.config/foo/foo.conf` va en `linux/common/config/foo/foo.conf`).
+2. Ejecuta `linux/scan-secrets.sh linux/common/config/foo` y revisa cada coincidencia.
 3. Si es un script, hazlo ejecutable y registra el bit en git: `git update-index --chmod=+x <ruta>`.
 4. Haz commit y ejecuta `./install-linux.sh` para enlazarlo.
 

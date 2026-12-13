@@ -1,6 +1,6 @@
 # Atajos de teclado
 
-Fuente de verdad: `linux/config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`. Esta página es un resumen por categoría. Para ver el estado real de tu máquina:
+Fuente de verdad: `linux/xfce4/config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`. Esta página es un resumen por categoría. Para ver el estado real de tu máquina:
 
 ```bash
 xfconf-query -c xfce4-keyboard-shortcuts -v -l | rg '^/commands/custom/'

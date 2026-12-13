@@ -1,0 +1,14 @@
+#!/bin/sh
+# Abre ski maximizado: marca la ventana como maximizada antes de que se muestre.
+before=$(xdotool search --class ski-file-manager 2>/dev/null)
+/usr/local/bin/ski "$@" &
+for i in $(seq 500); do
+  for id in $(xdotool search --class ski-file-manager 2>/dev/null); do
+    case " $before " in *" $id "*) continue ;; esac
+    xprop -id "$id" -f _NET_WM_STATE 32a -set _NET_WM_STATE _NET_WM_STATE_MAXIMIZED_HORZ,_NET_WM_STATE_MAXIMIZED_VERT
+    sleep 0.3
+    wmctrl -i -r "$id" -b add,maximized_vert,maximized_horz
+    exit 0
+  done
+  sleep 0.01
+done

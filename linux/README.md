@@ -8,9 +8,10 @@ Este repositorio cubre Windows 11 (raíz del repo, `terminal.ps1`) y Linux (esta
 
 | Ruta | Destino en `$HOME` |
 |---|---|
-| `linux/config/` | `~/.config/` (misma ruta relativa) |
-| `linux/home/` | `~/` (por ejemplo `.bashrc`, `.tmux.conf`) |
-| `linux/bin/` | `~/.local/bin/` (scripts de usuario) |
+| `linux/common/{config,home,bin}/` | Compartido por todos los entornos: `~/.config/` (misma ruta relativa), `~/` (por ejemplo `.bashrc`) y `~/.local/bin/` |
+| `linux/xfce4/{config,bin}/` | Solo XFCE4 (xfconf, xsettingsd, scripts `xfce-*`) |
+| `linux/lxqt/config/` | Solo LXQt (`~/.config/lxqt`: atajos globales, sesión, energía) |
+| `linux/hyprland/config/` | Solo Hyprland (`~/.config/hypr`) |
 | `linux/system/` | Archivos de sistema (`/etc`); **no** los enlaza el instalador, ver [Hotspot WiFi](#hotspot-wifi) |
 | `linux/packages/` | Listas informativas: `pacman-explicit.txt` y `aur.txt` |
 | `linux/docs/` | Documentación por tema (ver [`docs/README.md`](docs/README.md)) |
@@ -44,9 +45,9 @@ Permite usar `wlan0` como hotspot mientras el internet llega por ethernet. Al el
 
 Piezas (las tres primeras las enlaza `install-linux.sh`):
 
-- `linux/config/networkmanager-dmenu/config.ini`: apunta `dmenu_command` al wrapper. Contiene la ruta absoluta `/home/kv/...`; ajústala si el usuario es otro.
-- `linux/home/.local/share/nmdm-wrapper/rofi`: wrapper que intercepta las líneas `...:Hotspot`. Se llama `rofi` a propósito para que `networkmanager_dmenu` siga pasándole sus flags de rofi.
-- `linux/bin/hotspot-menu`: el submenú (requiere `rofi`, `kitty`, `qrencode`, `libnotify`).
+- `linux/common/config/networkmanager-dmenu/config.ini`: apunta `dmenu_command` al wrapper. Contiene la ruta absoluta `/home/kv/...`; ajústala si el usuario es otro.
+- `linux/common/home/.local/share/nmdm-wrapper/rofi`: wrapper que intercepta las líneas `...:Hotspot`. Se llama `rofi` a propósito para que `networkmanager_dmenu` siga pasándole sus flags de rofi.
+- `linux/common/bin/hotspot-menu`: el submenú (requiere `rofi`, `kitty`, `qrencode`, `libnotify`).
 - `linux/system/NetworkManager/dispatcher.d/90-hotspot-forward`: reglas de `DOCKER-USER` para que Docker no descarte el reenvío del hotspot.
 
 Pasos manuales (requieren `sudo`; el instalador se niega a correr como root):
@@ -76,16 +77,16 @@ Navegación entre workspaces y panel de estado en el escritorio.
 
 | Pieza | Función |
 |---|---|
-| `linux/config/conky/modern/conky.conf` + `modern.lua` | **Panel activo** (lo arranca el autostart): dibujado con Cairo, paleta Nord. Hora, fecha, uptime, IP, puntos de workspaces, anillos de CPU/RAM/disco con cantidades, barras por hilo de CPU, red, sección de audio (volumen y qué app suena en qué workspace), batería y top de procesos |
-| `linux/config/conky/modern/ws-state.sh` | Estado de cada workspace para el panel: `A` activo, `O` con ventanas, `E` vacío |
-| `linux/config/conky/modern/audio-state.sh` | Volumen y streams de audio activos, con el workspace de la ventana que suena (necesita `wpctl`, `pactl`, `jq` y `wmctrl`) |
-| `linux/bin/volume-notify` | Teclas de volumen (`up\|down\|mute`) con notificación. Subir se limita al 100% con `wpctl -l 1.0` |
-| `linux/config/conky/conky.conf` | Panel anterior, en texto plano (alternativa): hora, workspaces, CPU, temperatura, RAM, disco, red y top de procesos |
-| `linux/config/conky/workspaces.sh` | Fila de workspaces para Conky: activo `[n]`, con ventanas normal, vacíos atenuados |
-| `linux/config/conky/ws-notify.sh` | Notificación (3 s) con los workspaces que tienen ventanas y el actual (`Super+Ctrl+Q`) |
-| `linux/bin/ws-cycle` | `ws-cycle next\|prev`: salta solo entre workspaces con ventanas, con vuelta al otro extremo |
-| `linux/config/sxhkd/sxhkdrc` | `Super+Shift+Tab` → `ws-cycle prev` |
-| `linux/config/autostart/{conky,sxhkd}.desktop` | Arrancan Conky y `sxhkd` con la sesión |
+| `linux/common/config/conky/modern/conky.conf` + `modern.lua` | **Panel activo** (lo arranca el autostart): dibujado con Cairo, paleta Nord. Hora, fecha, uptime, IP, puntos de workspaces, anillos de CPU/RAM/disco con cantidades, barras por hilo de CPU, red, sección de audio (volumen y qué app suena en qué workspace), batería y top de procesos |
+| `linux/common/config/conky/modern/ws-state.sh` | Estado de cada workspace para el panel: `A` activo, `O` con ventanas, `E` vacío |
+| `linux/common/config/conky/modern/audio-state.sh` | Volumen y streams de audio activos, con el workspace de la ventana que suena (necesita `wpctl`, `pactl`, `jq` y `wmctrl`) |
+| `linux/common/bin/volume-notify` | Teclas de volumen (`up\|down\|mute`) con notificación. Subir se limita al 100% con `wpctl -l 1.0` |
+| `linux/common/config/conky/conky.conf` | Panel anterior, en texto plano (alternativa): hora, workspaces, CPU, temperatura, RAM, disco, red y top de procesos |
+| `linux/common/config/conky/workspaces.sh` | Fila de workspaces para Conky: activo `[n]`, con ventanas normal, vacíos atenuados |
+| `linux/common/config/conky/ws-notify.sh` | Notificación (3 s) con los workspaces que tienen ventanas y el actual (`Super+Ctrl+Q`) |
+| `linux/common/bin/ws-cycle` | `ws-cycle next\|prev`: salta solo entre workspaces con ventanas, con vuelta al otro extremo |
+| `linux/common/config/sxhkd/sxhkdrc` | `Super+Shift+Tab` → `ws-cycle prev` |
+| `linux/common/config/autostart/{conky,sxhkd}.desktop` | Arrancan Conky y `sxhkd` con la sesión |
 
 `Super+Tab` (siguiente) se define en `xfce4-keyboard-shortcuts.xml` y `Super+Shift+Tab` (anterior) en `sxhkd`.
 
@@ -101,7 +102,7 @@ Notas:
 
 ## Mantener la pantalla activa (caffeine)
 
-`Super+Alt+C` alterna `linux/bin/xfce-idle-toggle`: mientras está activo bloquea con `systemd-inhibit` el estado inactivo (`idle`), la suspensión (`sleep`) y la acción al cerrar la tapa, y avisa con una notificación. El panel de Conky muestra `Keep awake` en la cabecera mientras esté activo.
+`Super+Alt+C` alterna `linux/xfce4/bin/xfce-idle-toggle`: mientras está activo bloquea con `systemd-inhibit` el estado inactivo (`idle`), la suspensión (`sleep`) y la acción al cerrar la tapa, y avisa con una notificación. El panel de Conky muestra `Keep awake` en la cabecera mientras esté activo.
 
 No se usa `caffeine-ng`: su icono necesita una bandeja del sistema y este setup no tiene panel ni barra.
 
@@ -109,8 +110,8 @@ No se usa `caffeine-ng`: su icono necesita una bandeja del sistema y este setup 
 
 `Super+Shift+Q` abre un menú de rofi con Lock, Log out, Suspend, Reboot y Shut down. Log out, Reboot y Shut down piden confirmación (Yes/No) antes de ejecutarse.
 
-- `linux/bin/power-menu`: el script. Usa `xflock4` y `xfce4-session-logout`.
-- `linux/config/rofi/power-menu.rasi`: tema compacto sobre `theme.rasi` (Tokyo Night). Los iconos son glifos de Nerd Font, así que necesitas una fuente Nerd Font en rofi.
+- `linux/common/bin/power-menu`: el script. Usa `xflock4` y `xfce4-session-logout`.
+- `linux/common/config/rofi/power-menu.rasi`: tema compacto sobre `theme.rasi` (Tokyo Night). Los iconos son glifos de Nerd Font, así que necesitas una fuente Nerd Font en rofi.
 
 ## Qué se excluye por privacidad
 
@@ -118,7 +119,16 @@ No se versionan gestores de contraseñas (1Password, Bitwarden), mensajería (Si
 
 ## Agregar un archivo nuevo
 
-1. Copia el archivo a la ruta espejo dentro de `linux/` (por ejemplo `~/.config/foo/foo.conf` va en `linux/config/foo/foo.conf`).
-2. Ejecuta `linux/scan-secrets.sh linux/config/foo` y revisa cada coincidencia.
+1. Copia el archivo a la ruta espejo dentro de `linux/` (por ejemplo `~/.config/foo/foo.conf` va en `linux/common/config/foo/foo.conf`).
+2. Ejecuta `linux/scan-secrets.sh linux/common/config/foo` y revisa cada coincidencia.
 3. Si es un script, hazlo ejecutable y registra el bit en git: `git update-index --chmod=+x <ruta>`.
 4. Haz commit y ejecuta `./install-linux.sh` para enlazarlo.
+
+## Entornos
+
+El instalador enlaza siempre `common/` y, por defecto, los tres entornos. Para limitarlo:
+
+```bash
+./install-linux.sh --env lxqt            # common + lxqt
+./install-linux.sh --env xfce4 --env lxqt
+```

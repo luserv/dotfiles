@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Linux dotfiles installer: symlinks files from linux/ into $HOME.
-# Usage: ./install-linux.sh [--dry-run] [--only config|home|bin|packages-info]
+# Usage: ./install-linux.sh [--dry-run] [--only config|home|bin|packages-info] [--env common|xfce4|lxqt|hyprland]...
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,16 +10,19 @@ BACKUP_DIR="$HOME/.dotfiles-backup/$TIMESTAMP"
 
 DRY_RUN=0
 ONLY=""
+ENVS=""
 LINKED=0
 SKIPPED=0
 BACKED_UP=0
 
 usage() {
   cat <<'EOF'
-Uso: ./install-linux.sh [--dry-run] [--only config|home|bin|packages-info]
+Uso: ./install-linux.sh [--dry-run] [--only config|home|bin|packages-info] [--env ENTORNO]...
 
   --dry-run   Muestra lo que se haria sin modificar nada.
   --only X    Procesa solo una seccion: config, home, bin o packages-info.
+  --env E     Entorno a enlazar: xfce4, lxqt o hyprland (repetible). "common" siempre
+              se enlaza. Sin --env se enlazan todos los entornos.
   -h, --help  Muestra esta ayuda.
 EOF
 }
@@ -33,6 +36,11 @@ while [ $# -gt 0 ]; do
     --only)
       [ $# -ge 2 ] || { err "--only requiere un valor"; usage >&2; exit 2; }
       ONLY="$2"
+      shift
+      ;;
+    --env)
+      [ $# -ge 2 ] || { err "--env requiere un valor"; usage >&2; exit 2; }
+      case "$2" in xfce4 | lxqt | hyprland) ENVS="$ENVS $2" ;; *) err "entorno invalido: $2"; usage >&2; exit 2 ;; esac
       shift
       ;;
     -h | --help) usage; exit 0 ;;
@@ -89,7 +97,7 @@ link_file() {
 # link_tree <source dir> <target dir>: link every file, never whole directories.
 link_tree() {
   local src_root="$1" dst_root="$2"
-  [ -d "$src_root" ] || { info "omitido (no existe): $src_root"; return 0; }
+  [ -d "$src_root" ] || return 0
   local file
   while IFS= read -r -d '' file; do
     link_file "$file" "$dst_root/${file#"$src_root"/}"
@@ -114,9 +122,12 @@ if [ "$DRY_RUN" -eq 1 ]; then
   info "Modo simulacion (--dry-run): no se modificara nada."
 fi
 
-wants config && link_tree "$LINUX_DIR/config" "$HOME/.config"
-wants home && link_tree "$LINUX_DIR/home" "$HOME"
-wants bin && link_tree "$LINUX_DIR/bin" "$HOME/.local/bin"
+[ -n "$ENVS" ] || ENVS="xfce4 lxqt hyprland"
+for env in common $ENVS; do
+  wants config && link_tree "$LINUX_DIR/$env/config" "$HOME/.config"
+  wants home && link_tree "$LINUX_DIR/$env/home" "$HOME"
+  wants bin && link_tree "$LINUX_DIR/$env/bin" "$HOME/.local/bin"
+done
 wants packages-info && packages_info
 
 if [ -z "$ONLY" ] || [ "$ONLY" != "packages-info" ]; then

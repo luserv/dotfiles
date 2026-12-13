@@ -1,6 +1,6 @@
 # Menús y utilidades
 
-Scripts de `linux/bin/` (se enlazan a `~/.local/bin/`) y las configuraciones que los acompañan.
+Scripts de `linux/common/bin/` (se enlazan a `~/.local/bin/`) y las configuraciones que los acompañan.
 
 ## Menú de apagado
 
@@ -8,8 +8,8 @@ Scripts de `linux/bin/` (se enlazan a `~/.local/bin/`) y las configuraciones que
 
 | Archivo | Función |
 |---|---|
-| `linux/bin/power-menu` | El script. Usa `xflock4` y `xfce4-session-logout` |
-| `linux/config/rofi/power-menu.rasi` | Tema compacto sobre `theme.rasi` (Tokyo Night) |
+| `linux/common/bin/power-menu` | El script. Usa `xflock4` y `xfce4-session-logout` |
+| `linux/common/config/rofi/power-menu.rasi` | Tema compacto sobre `theme.rasi` (Tokyo Night) |
 
 Los iconos son glifos de Nerd Font escritos como escapes Unicode (`$''`), así que el script queda en ASCII. Rofi necesita una fuente Nerd Font para mostrarlos.
 
@@ -17,11 +17,11 @@ Los iconos son glifos de Nerd Font escritos como escapes Unicode (`$''`), as�
 
 `Super+Ctrl+B` abre `bluetui` en una ventana de kitty (clase `bluetooth-tui`).
 
-`linux/config/bluetui/config.toml` contiene `esc_quit = true`, que permite cerrar la aplicación con `Esc`. Si estás dentro de un popup (por ejemplo al emparejar), el primer `Esc` puede cerrar solo ese popup.
+`linux/common/config/bluetui/config.toml` contiene `esc_quit = true`, que permite cerrar la aplicación con `Esc`. Si estás dentro de un popup (por ejemplo al emparejar), el primer `Esc` puede cerrar solo ese popup.
 
 ## Volumen
 
-Las teclas de volumen ejecutan `linux/bin/volume-notify up|down|mute`, que cambia el volumen y muestra una notificación con el nivel.
+Las teclas de volumen ejecutan `linux/common/bin/volume-notify up|down|mute`, que cambia el volumen y muestra una notificación con el nivel.
 
 - **Subir** usa `wpctl set-volume -l 1.0`, así que nunca pasa del 100%. Si ya estabas por encima, la tecla te devuelve al 100%.
 - **Bajar** y **silenciar** usan `pactl`.
@@ -41,7 +41,7 @@ El dispositivo por defecto se guarda en PipeWire (`default.configured.audio.sink
 
 ## Mantener la pantalla activa (caffeine)
 
-`Super+Alt+C` alterna `linux/bin/xfce-idle-toggle`. Mientras está activo bloquea con `systemd-inhibit` el estado inactivo (`idle`), la suspensión (`sleep`) y la acción al cerrar la tapa, y avisa con una notificación. El panel de Conky muestra `Keep awake` en la cabecera.
+`Super+Alt+C` alterna `linux/xfce4/bin/xfce-idle-toggle`. Mientras está activo bloquea con `systemd-inhibit` el estado inactivo (`idle`), la suspensión (`sleep`) y la acción al cerrar la tapa, y avisa con una notificación. El panel de Conky muestra `Keep awake` en la cabecera.
 
 El estado se guarda en `$XDG_RUNTIME_DIR/xfce-idle-inhibit.pid`. No se usa `caffeine-ng`: su icono necesita una bandeja del sistema y este setup no tiene panel ni barra.
 
@@ -61,7 +61,7 @@ Los atajos de tiling están en [Atajos de teclado](atajos.md).
 
 ## Capturas de pantalla
 
-`linux/bin/xfce-capture-screenshot fullscreen|window|region` captura con `scrot` (pantalla completa, ventana enfocada o región elegida). Guarda un PNG en tu carpeta de imágenes (`SCREENSHOT_DIR`, o `XDG_PICTURES_DIR`, o `~/Pictures`), lo copia al portapapeles con `xclip` y avisa con una notificación. Los atajos son `Print`, `Ctrl+Print` y `Super+Print`.
+`linux/xfce4/bin/xfce-capture-screenshot fullscreen|window|region` captura con `scrot` (pantalla completa, ventana enfocada o región elegida). Guarda un PNG en tu carpeta de imágenes (`SCREENSHOT_DIR`, o `XDG_PICTURES_DIR`, o `~/Pictures`), lo copia al portapapeles con `xclip` y avisa con una notificación. Los atajos son `Print`, `Ctrl+Print` y `Super+Print`.
 
 ## Portapapeles universal
 

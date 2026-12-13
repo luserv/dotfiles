@@ -6,12 +6,12 @@ Panel de estado en el escritorio, dibujado con Cairo desde Lua (paleta Nord, fon
 
 | Archivo | Función |
 |---|---|
-| `linux/config/conky/modern/conky.conf` | Ventana de conky: tamaño, posición, tipo `desktop` |
-| `linux/config/conky/modern/modern.lua` | Todo el dibujo (anillos, barras, textos) |
-| `linux/config/conky/modern/ws-state.sh` | Estado de cada workspace: `A` activo, `O` con ventanas, `E` vacío |
-| `linux/config/conky/modern/audio-state.sh` | Volumen y streams de audio activos, con su workspace |
-| `linux/config/autostart/conky.desktop` | Arranca el panel con la sesión (espera 5 s) |
-| `linux/config/conky/conky.conf` | Panel anterior en texto plano, como alternativa |
+| `linux/common/config/conky/modern/conky.conf` | Ventana de conky: tamaño, posición, tipo `desktop` |
+| `linux/common/config/conky/modern/modern.lua` | Todo el dibujo (anillos, barras, textos) |
+| `linux/common/config/conky/modern/ws-state.sh` | Estado de cada workspace: `A` activo, `O` con ventanas, `E` vacío |
+| `linux/common/config/conky/modern/audio-state.sh` | Volumen y streams de audio activos, con su workspace |
+| `linux/common/config/autostart/conky.desktop` | Arranca el panel con la sesión (espera 5 s) |
+| `linux/common/config/conky/conky.conf` | Panel anterior en texto plano, como alternativa |
 
 ## Qué muestra
 
@@ -70,4 +70,4 @@ Sin batería (`BAT0`), esa línea simplemente no se dibuja.
 
 ## Volver al panel anterior
 
-Cambia `Exec` en `~/.config/autostart/conky.desktop` para que apunte a `~/.config/conky/conky.conf`. El panel anterior es texto plano (`workspaces.sh` y `ws-notify.sh` siguen en `linux/config/conky/`).
+Cambia `Exec` en `~/.config/autostart/conky.desktop` para que apunte a `~/.config/conky/conky.conf`. El panel anterior es texto plano (`workspaces.sh` y `ws-notify.sh` siguen en `linux/common/config/conky/`).
