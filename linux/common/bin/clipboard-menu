@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Historial del portapapeles (greenclip) en kitty + fzf, con vista previa a la derecha.
+# Las imagenes se muestran con el protocolo grafico de kitty (kitten icat).
+cache=$(sed -n 's/^ *image_cache_directory *= *"\(.*\)"/\1/p' "$HOME/.config/greenclip.toml" 2>/dev/null)
+cache=${cache:-/tmp/greenclip}
+
+case "${1:-}" in
+  --preview)
+    line=$2
+    if [[ "$line" =~ ^image/[a-z]+[[:space:]]+(-?[0-9]+)$ && -f "$cache/${BASH_REMATCH[1]}.png" ]]; then
+      kitten icat --clear --transfer-mode=memory --stdin=no \
+        --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" "$cache/${BASH_REMATCH[1]}.png"
+    else
+      printf '%s\n' "$line"
+    fi
+    ;;
+  --inner)
+    choice=$(greenclip print | fzf --reverse --no-sort --prompt='portapapeles > ' \
+      --preview-window='right:55%:wrap' --preview "$0 --preview {}") || exit 0
+    [ -n "$choice" ] && greenclip print "$choice"
+    ;;
+  *)
+    exec kitty --class=clipboard-tui --title=Portapapeles \
+      -o remember_window_size=no -o initial_window_width=110c -o initial_window_height=30c \
+      "$0" --inner
+    ;;
+esac

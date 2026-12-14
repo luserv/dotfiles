@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Alterna tema claro/oscuro: adw-gtk3 + Papirus en GTK3/4 y gsettings.
+# Uso: theme-toggle [light|dark]   (sin argumento: alterna)
+set -euo pipefail
+
+cur=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'default'")
+case "${1:-}" in
+  light) mode=light ;;
+  dark) mode=dark ;;
+  "") [[ "$cur" == *dark* ]] && mode=light || mode=dark ;;
+  *) echo "uso: theme-toggle [light|dark]" >&2; exit 2 ;;
+esac
+
+if [ "$mode" = dark ]; then
+  gtk=adw-gtk3-dark icons=Papirus-Dark scheme=prefer-dark prefer=true
+else
+  gtk=adw-gtk3 icons=Papirus-Light scheme=prefer-light prefer=false
+fi
+
+for f in "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"; do
+  [ -f "$f" ] || continue
+  sed -i -e "s/^gtk-theme-name=.*/gtk-theme-name=$gtk/" \
+         -e "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$icons/" \
+         -e "s/^gtk-application-prefer-dark-theme=.*/gtk-application-prefer-dark-theme=$prefer/" "$f"
+done
+
+gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
+gsettings set org.gnome.desktop.interface icon-theme "$icons"
+gsettings set org.gnome.desktop.interface color-scheme "$scheme"
+
+# ski recarga settings.json al cambiar; "system" no le sigue el cambio en vivo.
+ski_cfg="$HOME/.config/ski/settings.json"
+if [ -f "$ski_cfg" ] && command -v jq >/dev/null; then
+  jq --arg m "$mode" '.theme = $m' "$ski_cfg" > "$ski_cfg.tmp" && mv "$ski_cfg.tmp" "$ski_cfg"
+fi
+
+command -v notify-send >/dev/null && notify-send -u low "Tema: $mode"
+echo "$mode"

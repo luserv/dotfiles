@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tema claro/oscuro
+Comment=Alterna entre tema claro y oscuro
+Exec=__HOME__/.local/bin/theme-toggle
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;
+Keywords=theme;tema;dark;light;oscuro;claro;
