@@ -29,6 +29,8 @@ En la sesión de LXQt los atajos activos están en `linux/lxqt/config/lxqt/globa
 | `Super+Ctrl+Flechas` | Tercio de pantalla izquierdo, derecho, superior o inferior |
 | `Super+Alt+U` / `I` / `J` / `K` | Esquinas: superior izquierda, superior derecha, inferior izquierda, inferior derecha |
 | `Super+J` | Maximizar o restaurar la ventana activa |
+| `Super+Home` | Centrar la ventana activa en su monitor, sin cambiar su tamaño (`center-window`) |
+| `Super+M` | Minimizar la ventana activa (`Alt+Tab` también lista las minimizadas) |
 | `Super+F` | Pantalla completa (xfwm4) |
 | `Super+T` | Mostrar la ventana en todos los workspaces (xfwm4) |
 | `Super+W` | Cerrar la ventana activa |
