@@ -1,6 +1,6 @@
 # Dotfiles de Linux
 
-Este repositorio cubre Windows 11 (raíz del repo, `terminal.ps1`) y Linux (esta carpeta). La configuración de Linux proviene de un sistema CachyOS con Xfce (xfwm4), fish, kitty, rofi, picom y conky (sin barra ni panel).
+Este repositorio cubre Windows 11 (raíz del repo, `terminal.ps1`) y Linux (esta carpeta). La configuración de Linux proviene de un sistema CachyOS con sesión LXQt (usando `xfwm4` como gestor de ventanas; también hay configuración de XFCE y Hyprland), fish, kitty, rofi, picom, conky y plank, sin el panel de LXQt.
 
 > Documentación detallada por tema (atajos, Conky, workspaces, menús, solución de problemas): [`docs/`](docs/README.md).
 
@@ -17,7 +17,7 @@ Este repositorio cubre Windows 11 (raíz del repo, `terminal.ps1`) y Linux (esta
 | `linux/docs/` | Documentación por tema (ver [`docs/README.md`](docs/README.md)) |
 | `linux/scan-secrets.sh` | Revisa archivos en busca de secretos antes de hacer commit |
 
-El instalador enlaza **archivo por archivo** (no carpetas completas), así las aplicaciones pueden seguir escribiendo otros archivos junto a los enlazados.
+El instalador enlaza **archivo por archivo** (no carpetas completas), así las aplicaciones pueden seguir escribiendo otros archivos junto a los enlazados. Los archivos con `__HOME__` (formatos que no expanden `$HOME`) se **copian** con tu ruta real en lugar de enlazarse.
 
 ## Instalación
 
@@ -38,6 +38,17 @@ Comportamiento:
 - Si el destino ya existe y no es el enlace correcto, se mueve a `~/.dotfiles-backup/<fecha-hora>/` conservando su ruta relativa. Nunca se sobrescribe sin respaldo.
 - Es idempotente: una segunda ejecución informa "ya enlazado" y no cambia nada.
 - Se niega a ejecutarse como root.
+
+## Herramientas propias (`common/bin`)
+
+| Script | Qué hace |
+|---|---|
+| `theme-toggle [light\|dark]` | Alterna `adw-gtk3` y `Papirus` claro/oscuro en GTK3/4, `gsettings` y ski; tiene entrada en rofi |
+| `clipboard-menu` | Historial de `greenclip` en kitty con `fzf` y vista previa de imágenes (`Super+Ctrl+V`) |
+| `wallpaper-picker` | Elige el fondo con miniaturas en rofi y lo aplica con `feh`; `--restore` lo reaplica al iniciar sesión |
+| `center-window` | Centra la ventana activa en su monitor (`Super+Home`) |
+| `resize-edge` | Mueve un borde de la ventana activa; con paso negativo la encoge (`Super+Shift` y `Super+Ctrl+Shift` con flechas) |
+| `tile-third`, `ws-cycle`, `power-menu`, `serp-lock` | Tiling, cambio de workspace, menú de apagado y bloqueo (ver [`docs/`](docs/README.md)) |
 
 ## Hotspot WiFi
 
