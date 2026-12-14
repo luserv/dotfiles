@@ -2,49 +2,51 @@ param(
     [ValidateSet('PowerShell','OhMyPosh','TerminalIcons','Fonts','All','Menu')]
     [string]$Only = 'Menu'
 )
-if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Host "Este script debe ejecutarse como Administrador." -ForegroundColor Red
-    Write-Host "Abre PowerShell como Administrador y vuelve a ejecutar el script." -ForegroundColor Yellow
-    exit 1
-}
+# Todos los componentes se instalan a nivel de usuario; no se requieren permisos
+# de Administrador. Si la sesión es elevada, igual funciona.
 
 # ── PowerShell ────────────────────────────────────────────────────────────────
-function Get-Winget {
-    $cmd = Get-Command winget.exe -ErrorAction SilentlyContinue
-    if ($cmd) { return $cmd.Source }
-    # winget vive en el perfil del usuario real, no en el del admin
-    $realUser = (Get-CimInstance Win32_ComputerSystem).UserName -replace '.*\\'
-    $candidate = "C:\Users\$realUser\AppData\Local\Microsoft\WindowsApps\winget.exe"
-    if (Test-Path $candidate) { return $candidate }
-    return $null
-}
+# Instalación portable (sin admin): se descarga el .zip oficial, se extrae a
+# %LOCALAPPDATA%\Programs\PowerShell y se agrega al PATH del usuario.
+$script:PowerShellInstallDir = "$env:LOCALAPPDATA\Programs\PowerShell"
 
 function Install-PowerShell {
-    $winget = Get-Winget
-    if ($winget) {
-        & $winget install --id Microsoft.PowerShell --source winget --silent --accept-package-agreements --accept-source-agreements
-        Write-Host "PowerShell instalado. Reinicia la terminal si es necesario." -ForegroundColor Green
-        return
-    }
-    # Fallback: descarga directa del instalador MSI desde GitHub
-    Write-Host "winget no encontrado. Descargando instalador desde GitHub..." -ForegroundColor Cyan
-    $msi = "$env:TEMP\PowerShell-latest.msi"
+    $installDir = $script:PowerShellInstallDir
+    if (!(Test-Path $installDir)) { New-Item -ItemType Directory -Path $installDir -Force | Out-Null }
+
+    Write-Host "Descargando PowerShell desde GitHub..." -ForegroundColor Cyan
     $api = Invoke-RestMethod "https://api.github.com/repos/PowerShell/PowerShell/releases/latest"
-    $asset = $api.assets | Where-Object { $_.name -match 'win-x64\.msi$' } | Select-Object -First 1
-    if (-not $asset) { Write-Host "No se pudo obtener la URL del instalador." -ForegroundColor Red; return }
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $msi
-    Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /quiet /norestart ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=1 ENABLE_PSREMOTING=1" -Wait
-    Remove-Item $msi -Force
-    Write-Host "PowerShell instalado. Reinicia la terminal." -ForegroundColor Green
+    $asset = $api.assets | Where-Object { $_.name -match 'win-x64\.zip$' } | Select-Object -First 1
+    if (-not $asset) { Write-Host "No se pudo obtener la URL del paquete." -ForegroundColor Red; return }
+
+    $zip = Join-Path $env:TEMP $asset.name
+    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip
+    Write-Host "Extrayendo en $installDir..." -ForegroundColor Cyan
+    Expand-Archive -Path $zip -DestinationPath $installDir -Force
+    Remove-Item $zip -Force
+
+    # Agregar al PATH del usuario si no está ya
+    $userPath = [System.Environment]::GetEnvironmentVariable("PATH", "User")
+    if ($userPath -notlike "*$installDir*") {
+        [System.Environment]::SetEnvironmentVariable("PATH", "$userPath;$installDir", "User")
+    }
+    $env:PATH = "$env:PATH;$installDir"
+    Write-Host "PowerShell instalado en $installDir. Reinicia la terminal si es necesario." -ForegroundColor Green
 }
 
 function Remove-PowerShell {
-    $winget = Get-Winget
-    if ($winget) {
-        & $winget uninstall --id Microsoft.PowerShell --source winget --silent --accept-package-agreements --accept-source-agreements
-        Write-Host "Desinstalación solicitada para PowerShell." -ForegroundColor Yellow
+    $installDir = $script:PowerShellInstallDir
+    if (Test-Path $installDir) {
+        Remove-Item $installDir -Recurse -Force
+        Write-Host "PowerShell removido de $installDir." -ForegroundColor Yellow
     } else {
-        Write-Host "winget no disponible. Desinstala PowerShell desde Configuración > Aplicaciones." -ForegroundColor Yellow
+        Write-Host "No se encontró instalación local de PowerShell." -ForegroundColor Yellow
+    }
+    # Limpiar el PATH del usuario
+    $userPath = [System.Environment]::GetEnvironmentVariable("PATH", "User")
+    if ($userPath -like "*$installDir*") {
+        $newPath = ($userPath -split ';' | Where-Object { $_ -and $_ -ne $installDir }) -join ';'
+        [System.Environment]::SetEnvironmentVariable("PATH", $newPath, "User")
     }
 }
 
@@ -218,7 +220,11 @@ function Remove-Fonts {
 }
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
-function Test-PowerShellInstalled { [bool](Get-Command pwsh -ErrorAction SilentlyContinue) }
+function Test-PowerShellInstalled {
+    $local = Test-Path "$script:PowerShellInstallDir\pwsh.exe"
+    $path = [bool](Get-Command pwsh -ErrorAction SilentlyContinue)
+    $local -or $path
+}
 function Test-OhMyPoshInstalled {
     $local = Test-Path "$env:LOCALAPPDATA\Programs\oh-my-posh\bin\oh-my-posh.exe"
     $path = [bool](Get-Command oh-my-posh -ErrorAction SilentlyContinue)

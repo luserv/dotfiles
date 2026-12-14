@@ -1,32 +1,55 @@
-# w11dotfiles
+# dotfiles
+
+Configuración personal para **Windows 11** (entorno de terminal) y **Linux** (CachyOS con LXQt, XFCE y Hyprland).
+
+## Instalación rápida
+
+**Windows 11** (PowerShell, sin permisos de Administrador):
+
+```powershell
+irm "https://raw.githubusercontent.com/luserv/w11dotfiles/main/terminal.ps1" | iex
+```
+
+**Linux** (enlaza la configuración en `$HOME`; empieza con `--dry-run` para ver qué haría):
+
+```bash
+git clone https://github.com/luserv/dotfiles.git
+cd dotfiles
+./install-linux.sh --dry-run
+./install-linux.sh             # o: ./install-linux.sh --env lxqt
+```
+
+Detalles de Linux (entornos, atajos, herramientas): [linux/README.md](linux/README.md).
+
+## Windows 11
 
 Configuración automatizada del entorno de terminal para Windows 11.
 
-## Requisitos
+### Requisitos
 
 - Windows 11
-- PowerShell abierto **como Administrador**
-- `winget` disponible (incluido por defecto en Windows 11)
+- No requiere permisos de Administrador; todo se instala a nivel de usuario
+- Conexión a internet (los componentes se descargan desde GitHub)
 
-## Instalación
+### Instalación
 
-1. Abre PowerShell como Administrador
+1. Abre PowerShell
 2. Ejecuta:
 
 ```powershell
 irm "https://raw.githubusercontent.com/luserv/w11dotfiles/main/terminal.ps1" | iex
 ```
 
-## Componentes
+### Componentes
 
 | Componente | Descripción |
 |---|---|
-| **PowerShell** | Instala PowerShell 7+ via winget |
+| **PowerShell** | Instala PowerShell 7+ portable (descarga el .zip oficial y lo agrega al PATH del usuario) |
 | **Oh My Posh** | Prompt personalizado con el tema `amro` por defecto. Incluye todos los temas oficiales |
 | **Terminal Icons** | Iconos en el explorador de archivos de la terminal |
 | **Fuentes** | Hack Nerd Font (Regular, Bold, Italic, Mono, Propo) |
 
-## Uso
+### Uso
 
 El script muestra un menú interactivo con el estado actual de cada componente:
 
