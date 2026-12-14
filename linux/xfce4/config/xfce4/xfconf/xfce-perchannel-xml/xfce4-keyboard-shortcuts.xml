@@ -69,7 +69,7 @@
       <property name="&lt;Super&gt;space" type="string" value="rofi -show drun -theme __HOME__/.config/rofi/serpantinum.rasi"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;l" type="string" value="xflock4"/>
-      <property name="&lt;Super&gt;e" type="string" value="__HOME__/.local/bin/ski-max"/>
+      <property name="&lt;Super&gt;e" type="string" value="ski"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;e" type="string" value="nemo"/>
       <property name="&lt;Super&gt;b" type="string" value="exo-open --launch WebBrowser"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;b" type="string" value="exo-open --launch WebBrowser --private"/>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Elegir fondo de pantalla
+Comment=Selector de fondos con miniaturas
+Exec=__HOME__/.local/bin/wallpaper-picker
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;
+Keywords=fondo;wallpaper;background;

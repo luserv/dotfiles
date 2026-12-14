@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Fondo de pantalla
+Exec=__HOME__/.local/bin/wallpaper-picker --restore

@@ -54,7 +54,7 @@ Permite usar `wlan0` como hotspot mientras el internet llega por ethernet. Se ab
 | Script | Uso |
 |---|---|
 | `tile-third` | `tile-third <left\|right\|top\|bottom> [partes]` coloca la ventana activa en 1/partes del monitor, respetando el área útil |
-| `resize-edge` | `resize-edge <left\|right\|up\|down> [paso]` expande el borde de la ventana activa |
+| `resize-edge` | `resize-edge <left\|right\|up\|down> [paso]` mueve el borde de la ventana activa; un paso negativo la encoge |
 | `move-window-to-workspace` | Mueve la ventana activa a un workspace (lo usan `Super+Shift+1` … `0`) |
 
 Los atajos de tiling están en [Atajos de teclado](atajos.md).

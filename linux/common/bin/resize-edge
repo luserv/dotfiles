@@ -1,5 +1,6 @@
 #!/bin/bash
-# resize-edge <left|right|up|down> [step] - expand the active window's edge in a direction
+# resize-edge <left|right|up|down> [step] - move the active window's edge in a direction.
+# A negative step shrinks the window from that edge.
 # Mirrors Omarchy's SUPER+[/] resize behavior. Multi-monitor aware.
 set -e
 
@@ -33,6 +34,7 @@ case "$DIR" in
     NEW_X=$((X - STEP))
     [ "$NEW_X" -lt "$MX" ] && NEW_X=$MX
     NEW_W=$((WIDTH + (X - NEW_X)))
+    [ "$NEW_W" -lt 50 ] && exit 0
     wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz >/dev/null
     wmctrl -r :ACTIVE: -e 0,"$NEW_X","$Y","$NEW_W","$HEIGHT" >/dev/null
     ;;
@@ -48,6 +50,7 @@ case "$DIR" in
     NEW_Y=$((Y - STEP))
     [ "$NEW_Y" -lt "$MY" ] && NEW_Y=$MY
     NEW_H=$((HEIGHT + (Y - NEW_Y)))
+    [ "$NEW_H" -lt 50 ] && exit 0
     wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz >/dev/null
     wmctrl -r :ACTIVE: -e 0,"$X","$NEW_Y","$WIDTH","$NEW_H" >/dev/null
     ;;

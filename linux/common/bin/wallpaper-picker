@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Elige el fondo de pantalla con miniaturas en rofi y lo aplica con feh.
+# Uso: wallpaper-picker            abre el selector
+#      wallpaper-picker --restore  reaplica el ultimo fondo (para el autostart)
+set -u
+dir=${WALLPAPER_DIR:-$HOME/.cache/serpantinum-wallpapers/images}
+thumbs=$HOME/.cache/wallpaper-thumbs
+state=$HOME/.config/wallpaper-current
+default=$HOME/Pictures/IMG_2742.JPG
+
+if [ "${1:-}" = "--restore" ]; then
+  img=$(cat "$state" 2>/dev/null); [ -f "$img" ] || img=$default
+  exec feh --bg-fill "$img"
+fi
+
+mkdir -p "$thumbs"
+# Crea las miniaturas que falten (en paralelo, solo la primera vez).
+find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
+  while IFS= read -r -d '' f; do
+    t="$thumbs/$(basename "${f%.*}").jpg"
+    [ -f "$t" ] || printf '%s\0' "$f"
+  done |
+  xargs -0 -r -P 4 -I{} sh -c 'f=$1; vipsthumbnail "$f" -s 400x225 --smartcrop attention -o "$2/%s.jpg" >/dev/null 2>&1' _ {} "$thumbs"
+
+choice=$(find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort |
+  while IFS= read -r f; do
+    n=$(basename "${f%.*}")
+    printf '%s\0icon\x1f%s\n' "$n" "$thumbs/$n.jpg"
+  done | rofi -dmenu -i -show-icons -p "Fondo" -theme "$HOME/.config/rofi/serpantinum.rasi" \
+    -theme-str 'window { width: 1180px; } listview { columns: 3; lines: 3; spacing: 12px; } element { orientation: vertical; padding: 8px; } element-icon { size: 11em; horizontal-align: 0.5; } element-text { horizontal-align: 0.5; } entry { placeholder: "Buscar fondos..."; }') || exit 0
+
+[ -n "$choice" ] || exit 0
+img=$(find "$dir" -maxdepth 1 -type f -name "$choice.*" | head -1)
+[ -f "$img" ] || exit 1
+feh --bg-fill "$img" && printf '%s\n' "$img" > "$state"

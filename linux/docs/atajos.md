@@ -6,6 +6,8 @@ Fuente de verdad: `linux/xfce4/config/xfce4/xfconf/xfce-perchannel-xml/xfce4-key
 xfconf-query -c xfce4-keyboard-shortcuts -v -l | rg '^/commands/custom/'
 ```
 
+En la sesión de LXQt los atajos activos están en `linux/lxqt/config/lxqt/globalkeyshortcuts.conf`; los de redimensionar (`Super+Shift` y `Super+Ctrl+Shift` con flechas) solo existen ahí.
+
 `Super+Shift+Tab` es la excepción: no está en el XML sino en `sxhkd` (ver [Workspaces](workspaces.md)).
 
 ## Workspaces
@@ -30,7 +32,8 @@ xfconf-query -c xfce4-keyboard-shortcuts -v -l | rg '^/commands/custom/'
 | `Super+F` | Pantalla completa (xfwm4) |
 | `Super+T` | Mostrar la ventana en todos los workspaces (xfwm4) |
 | `Super+W` | Cerrar la ventana activa |
-| `Super+Shift+Flechas` | Mover la ventana (xfwm4) |
+| `Super+Shift+Flechas` | Agrandar 50 px: mueve hacia fuera el borde izquierdo, derecho, superior o inferior (`resize-edge … 50`) |
+| `Super+Ctrl+Shift+Flechas` | Encoger 50 px: mueve hacia dentro ese mismo borde (`resize-edge … -50`) |
 | `Super` + teclado numérico | Tiling de xfwm4 (`KP_Left`, `KP_Home`, etc.) |
 
 ## Aplicaciones
@@ -82,7 +85,7 @@ xfconf-query -c xfce4-keyboard-shortcuts -v -l | rg '^/commands/custom/'
 |---|---|
 | `Super+C` / `Super+V` / `Super+X` | Copiar / pegar / cortar universal (`omarchy-copy`, `omarchy-paste`, `omarchy-cut`) |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` / `Ctrl+Shift+X` | Lo mismo con `Ctrl+Shift` |
-| `Super+Ctrl+V` | Historial del portapapeles (rofi con `greenclip`) |
+| `Super+Ctrl+V` | Historial del portapapeles (`clipboard-menu`: `greenclip` en kitty con `fzf` y vista previa de imágenes) |
 
 ## Zoom de pantalla
 
