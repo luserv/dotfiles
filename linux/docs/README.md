@@ -18,7 +18,7 @@ Guía de la configuración de Linux de este repositorio (CachyOS con Xfce y xfwm
 | Ruta | Contenido |
 |---|---|
 | `linux/common/{config,home,bin}/` | Compartido por todos los entornos: `~/.config/` (misma ruta relativa), `~/` (por ejemplo `.bashrc`) y `~/.local/bin/` |
-| `linux/xfce4/{config,bin}/` | Solo XFCE4 (xfconf, xsettingsd, scripts `xfce-*`) |
+| `linux/xfce4/{config,bin}/` | Solo XFCE4 (xfconf, scripts `xfce-*`) |
 | `linux/lxqt/config/` | Solo LXQt (`~/.config/lxqt`: atajos globales, sesión, energía) |
 | `linux/hyprland/config/` | Solo Hyprland (`~/.config/hypr`) |
 | `linux/system/` | Archivos de sistema (`/etc`); no los enlaza el instalador |
