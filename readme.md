@@ -10,7 +10,15 @@ Configuración personal para **Windows 11** (entorno de terminal) y **Linux** (C
 irm "https://raw.githubusercontent.com/luserv/w11dotfiles/main/terminal.ps1" | iex
 ```
 
-**Linux** (enlaza la configuración en `$HOME`; empieza con `--dry-run` para ver qué haría):
+**Linux: CachyOS/Arch recién instalado** (instala LXQt + Openbox y la alternativa Wayland, enlaza la configuración y activa SDDM):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/luserv/dotfiles/main/install-lxqt.sh | bash
+```
+
+Entra por autologin en **LXQt** (X11, Openbox). La alternativa Wayland es la sesión **LXQt (Wayland)**, con labwc; se elige en SDDM. En ella no arrancan picom, plank, greenclip, sxhkd ni los scripts de `xdotool` (`NotShowIn=labwc`), y el portapapeles usa el proveedor `clipboard` de Elephant.
+
+**Linux: solo enlazar la configuración** en un sistema ya montado (enlaza en `$HOME`; empieza con `--dry-run` para ver qué haría):
 
 ```bash
 git clone https://github.com/luserv/dotfiles.git
@@ -18,14 +26,6 @@ cd dotfiles
 ./install-linux.sh --dry-run
 ./install-linux.sh             # o: ./install-linux.sh --env lxqt
 ```
-
-**LXQt + Openbox en un equipo nuevo** (instala paquetes, enlaza la configuración y activa SDDM):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/luserv/dotfiles/main/install-lxqt.sh | bash
-```
-
-Entra por autologin en **LXQt** (X11, Openbox). La alternativa Wayland es la sesión **LXQt (Wayland)**, con labwc; se elige en SDDM. En ella no arrancan picom, plank, greenclip, sxhkd ni los scripts de `xdotool` (`NotShowIn=labwc`), y el portapapeles usa el proveedor `clipboard` de Elephant.
 
 Detalles de Linux (entornos, atajos, herramientas): [linux/README.md](linux/README.md).
 
