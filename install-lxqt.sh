@@ -23,6 +23,9 @@ fi
 sudo pacman -S --needed --noconfirm - < "$DEST/linux/packages/lxqt-openbox.txt"
 "$DEST/install-linux.sh" --env lxqt
 sudo systemctl enable sddm
+# Autologin en la sesion LXQt, igual que en el equipo de origen.
+sudo mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=%s\nSession=lxqt.desktop\n' "$USER" | sudo tee /etc/sddm.conf.d/autologin.conf >/dev/null
 
 echo ""
 echo "Listo. Reinicia (sudo reboot) y elige la sesion LXQt en SDDM."
