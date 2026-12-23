@@ -2,3 +2,4 @@ labwc
 lxqt-wayland-session
 swaybg
 wl-clipboard
+xorg-xwayland
