@@ -213,12 +213,20 @@
     Use SendToDesktop left | right to move windows.
     See man labwc-actions for further information.
   -->
-  <desktops>
-    <popupTime>1000</popupTime>
-    <names>
-      <name>Default</name>
-    </names>
-  </desktops>
+  <!-- 10 escritorios, como en Openbox. -->
+  <desktops number="10" popupTime="1000" />
+
+  <!-- Tercios y cuartos para los atajos que en X11 hacia tile-third. -->
+  <regions>
+    <region name="left-third"   x="0%"  y="0%"  width="33%" height="100%" />
+    <region name="right-third"  x="67%" y="0%"  width="33%" height="100%" />
+    <region name="top-third"    x="0%"  y="0%"  width="100%" height="33%" />
+    <region name="bottom-third" x="0%"  y="67%" width="100%" height="33%" />
+    <region name="top-left"     x="0%"  y="0%"  width="50%" height="50%" />
+    <region name="top-right"    x="50%" y="0%"  width="50%" height="50%" />
+    <region name="bottom-left"  x="0%"  y="50%" width="50%" height="50%" />
+    <region name="bottom-right" x="50%" y="50%" width="50%" height="50%" />
+  </regions>
 
   <!--
     <margin> can be used to reserve space where new/maximized/tiled
@@ -277,21 +285,6 @@
     `qdbus6 org.lxqt.session /LXQtSession execDesktopFile <desktopfile>`
     See https://lxqt-project.org/wiki/Wayland-Session#global-shortcuts
     -->
-    <keybind key="W-space">
-      <action name="Execute" command="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
-    </keybind>
-    <keybind key="W-C-v">
-      <action name="Execute" command="__HOME__/.local/bin/clipboard-walker"/>
-    </keybind>
-    <keybind key="W-p">
-      <action name="Execute" command="pcmanfm-qt" />
-    </keybind>
-    <keybind key="W-Return">
-      <action name="Execute" command="kitty"/>
-    </keybind>
-    <keybind key="W-f">
-      <action name="Execute" command="lxqt-qdbus run featherpad"/>
-    </keybind>
     <keybind key="A-F2">
       <action name="Execute" command="lxqt-runner" />
     </keybind>
@@ -302,9 +295,6 @@
       <action name="Execute" command="lxqt-leave --lockscreen" />
     </keybind>
     <!-- For qterminal dropdown -->
-    <keybind key="F12">
-      <action name="Execute" command="qterminal -d" />
-    </keybind>
     <!-- Powerbuttons-->
     <keybind key="XF86PowerOff">
       <action name="Execute">
@@ -325,49 +315,16 @@
       <action name="Execute" command="lxqt-qdbus showdesktop" />
     </keybind>
     <!-- Use showdesktop action from labwc instead
-    <keybind key="W-d">
-      <action name="ToggleShowDesktop" />
-    </keybind>
     -->
     <keybind key="A-F1">
       <action name="Execute" command="lxqt-qdbus openmenu" />
     </keybind>
     <!-- End LXQt Keybindings -->
-    <keybind key="A-Tab">
-      <action name="NextWindow" />
-    </keybind>
-    <keybind key="A-S-Tab">
-      <action name="PreviousWindow" />
-    </keybind>
-    <keybind key="A-F4">
-      <action name="Close" />
-    </keybind>
     <keybind key="W-a">
       <action name="ToggleMaximize" />
     </keybind>
-    <keybind key="W-Left">
-      <action name="SnapToEdge" direction="left" combine="yes" />
-    </keybind>
-    <keybind key="W-Right">
-      <action name="SnapToEdge" direction="right" combine="yes" />
-    </keybind>
-    <keybind key="W-Up">
-      <action name="SnapToEdge" direction="up" combine="yes" />
-    </keybind>
-    <keybind key="W-Down">
-      <action name="SnapToEdge" direction="down" combine="yes" />
-    </keybind>
     <keybind key="A-Space">
       <action name="ShowMenu" menu="client-menu" atCursor="no" />
-    </keybind>
-    <keybind key="XF86_AudioLowerVolume">
-      <action name="Execute" command="lxqt-qdbus volume down" />
-    </keybind>
-    <keybind key="XF86_AudioRaiseVolume">
-      <action name="Execute" command="lxqt-qdbus volume up" />
-    </keybind>
-    <keybind key="XF86_AudioMute">
-      <action name="Execute" command="lxqt-qdbus volume mute" />
     </keybind>
     <keybind key="XF86_MonBrightnessUp">
       <action name="Execute" command="lxqt-config-brightness -i" />
@@ -415,6 +372,222 @@
       </position>
     </keybind>
   -->
+
+    <!-- Atajos de Openbox (lxqt/config/openbox/rc.xml) pasados a labwc; sin los de xdotool/wmctrl/scrot. -->
+    <keybind key="C-A-Left">
+      <action name="GoToDesktop" to="left" wrap="no"/>
+    </keybind>
+    <keybind key="C-A-Right">
+      <action name="GoToDesktop" to="right" wrap="no"/>
+    </keybind>
+    <keybind key="S-A-Left">
+      <action name="SendToDesktop" to="left" wrap="no"/>
+    </keybind>
+    <keybind key="S-A-Right">
+      <action name="SendToDesktop" to="right" wrap="no"/>
+    </keybind>
+    <keybind key="W-F1">
+      <action name="GoToDesktop" to="1"/>
+    </keybind>
+    <keybind key="W-F2">
+      <action name="GoToDesktop" to="2"/>
+    </keybind>
+    <keybind key="W-F3">
+      <action name="GoToDesktop" to="3"/>
+    </keybind>
+    <keybind key="W-F4">
+      <action name="GoToDesktop" to="4"/>
+    </keybind>
+    <keybind key="W-d">
+      <action name="ToggleShowDesktop"/>
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="A-Escape">
+      <action name="Lower"/>
+      <action name="Unfocus"/>
+    </keybind>
+    <keybind key="A-space">
+      <action name="ShowMenu" menu="client-menu"/>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="PreviousWindow"/>
+    </keybind>
+    <keybind key="C-A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="ski"/>
+    </keybind>
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1"/>
+    </keybind>
+    <keybind key="W-S-1">
+      <action name="SendToDesktop" to="1"/>
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2"/>
+    </keybind>
+    <keybind key="W-S-2">
+      <action name="SendToDesktop" to="2"/>
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3"/>
+    </keybind>
+    <keybind key="W-S-3">
+      <action name="SendToDesktop" to="3"/>
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4"/>
+    </keybind>
+    <keybind key="W-S-4">
+      <action name="SendToDesktop" to="4"/>
+    </keybind>
+    <keybind key="W-5">
+      <action name="GoToDesktop" to="5"/>
+    </keybind>
+    <keybind key="W-S-5">
+      <action name="SendToDesktop" to="5"/>
+    </keybind>
+    <keybind key="W-6">
+      <action name="GoToDesktop" to="6"/>
+    </keybind>
+    <keybind key="W-S-6">
+      <action name="SendToDesktop" to="6"/>
+    </keybind>
+    <keybind key="W-7">
+      <action name="GoToDesktop" to="7"/>
+    </keybind>
+    <keybind key="W-S-7">
+      <action name="SendToDesktop" to="7"/>
+    </keybind>
+    <keybind key="W-8">
+      <action name="GoToDesktop" to="8"/>
+    </keybind>
+    <keybind key="W-S-8">
+      <action name="SendToDesktop" to="8"/>
+    </keybind>
+    <keybind key="W-9">
+      <action name="GoToDesktop" to="9"/>
+    </keybind>
+    <keybind key="W-S-9">
+      <action name="SendToDesktop" to="9"/>
+    </keybind>
+    <keybind key="XF86WWW">
+      <action name="Execute" command="exo-open --launch WebBrowser"/>
+    </keybind>
+    <keybind key="HomePage">
+      <action name="Execute" command="exo-open --launch WebBrowser"/>
+    </keybind>
+    <keybind key="W-S-d">
+      <action name="Execute" command="sh -c 'xdg-terminal-exec -e lazydocker 2&gt;/dev/null || xdg-terminal-exec'"/>
+    </keybind>
+    <keybind key="W-S-slash">
+      <action name="Execute" command="sh -c '1password 2&gt;/dev/null || keepassxc 2&gt;/dev/null || true'"/>
+    </keybind>
+    <keybind key="W-A-space">
+      <action name="Execute" command="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
+    </keybind>
+    <keybind key="W-S-Page_Up">
+      <action name="SendToDesktop" to="left"/>
+    </keybind>
+    <keybind key="W-S-Page_Down">
+      <action name="SendToDesktop" to="right"/>
+    </keybind>
+    <keybind key="W-C-t">
+      <action name="Execute" command="sh -c 'xdg-terminal-exec -e btop 2&gt;/dev/null || xfce4-taskmanager &amp;'"/>
+    </keybind>
+    <keybind key="W-space">
+      <action name="Execute" command="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
+    </keybind>
+    <keybind key="W-b">
+      <action name="Execute" command="exo-open --launch WebBrowser"/>
+    </keybind>
+    <keybind key="W-S-b">
+      <action name="Execute" command="exo-open --launch WebBrowser --private"/>
+    </keybind>
+    <keybind key="W-C-a">
+      <action name="Execute" command="kitty --class=wiremix-tui --title=Audio wiremix"/>
+    </keybind>
+    <keybind key="W-C-w">
+      <action name="Execute" command="nm-connection-editor"/>
+    </keybind>
+    <keybind key="W-C-b">
+      <action name="Execute" command="kitty --class=bluetooth-tui --title=Bluetooth bluetui"/>
+    </keybind>
+    <keybind key="W-S-n">
+      <action name="Execute" command="notify-send 'Test' 'Notification test'"/>
+    </keybind>
+    <keybind key="W-Tab">
+      <action name="GoToDesktop" to="right" wrap="yes"/>
+    </keybind>
+    <keybind key="W-C-v">
+      <action name="Execute" command="__HOME__/.local/bin/clipboard-walker"/>
+    </keybind>
+    <keybind key="W-w">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="__HOME__/.local/bin/volume-notify up"/>
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="__HOME__/.local/bin/volume-notify down"/>
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="__HOME__/.local/bin/volume-notify mute"/>
+    </keybind>
+    <keybind key="W-C-Left">
+      <action name="SnapToRegion" region="left-third"/>
+    </keybind>
+    <keybind key="W-C-Right">
+      <action name="SnapToRegion" region="right-third"/>
+    </keybind>
+    <keybind key="W-C-Up">
+      <action name="SnapToRegion" region="top-third"/>
+    </keybind>
+    <keybind key="W-C-Down">
+      <action name="SnapToRegion" region="bottom-third"/>
+    </keybind>
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left"/>
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right"/>
+    </keybind>
+    <keybind key="W-Up">
+      <action name="SnapToEdge" direction="up"/>
+    </keybind>
+    <keybind key="W-Down">
+      <action name="SnapToEdge" direction="down"/>
+    </keybind>
+    <keybind key="W-A-u">
+      <action name="SnapToRegion" region="top-left"/>
+    </keybind>
+    <keybind key="W-A-i">
+      <action name="SnapToRegion" region="top-right"/>
+    </keybind>
+    <keybind key="W-A-j">
+      <action name="SnapToRegion" region="bottom-left"/>
+    </keybind>
+    <keybind key="W-A-k">
+      <action name="SnapToRegion" region="bottom-right"/>
+    </keybind>
+    <keybind key="W-j">
+      <action name="ToggleMaximize"/>
+    </keybind>
+    <keybind key="W-C-n">
+      <action name="Execute" command="networkmanager_dmenu"/>
+    </keybind>
+    <keybind key="W-S-q">
+      <action name="Execute" command="__HOME__/.local/bin/power-menu"/>
+    </keybind>
+    <keybind key="W-Return">
+      <action name="Execute" command="kitty"/>
+    </keybind>
   </keyboard>
 
   <!--
