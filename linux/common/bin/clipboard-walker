@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
-# Historial del portapapeles: greenclip -> menu Lua de Elephant
-# (~/.config/elephant/menus/greenclip.lua) -> Walker, con vista previa de las imagenes.
+# Historial del portapapeles en Walker, con vista previa de las imagenes.
+# Wayland: proveedor clipboard de Elephant (elephant-clipboard-bin, usa wl-clipboard).
+# X11: greenclip -> menu Lua de Elephant (~/.config/elephant/menus/greenclip.lua),
+# porque el proveedor clipboard de Elephant solo funciona en Wayland.
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+  exec "$(dirname "$0")/walker-launch" -m clipboard
+fi
 exec "$(dirname "$0")/walker-launch" -m menus:greenclip
