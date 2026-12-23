@@ -4,6 +4,7 @@ btop
 chromium
 conky
 exo
+feh
 fish
 gnome-themes-extra
 jq
