@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=VM clipboard sync
+Comment=Portapapeles compartido con el anfitrion en la sesion Wayland (labwc)
+Exec=__HOME__/.local/bin/vm-clip-sync
+OnlyShowIn=labwc;

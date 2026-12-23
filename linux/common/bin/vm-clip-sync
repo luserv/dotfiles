@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Portapapeles compartido VM <-> anfitrion en una sesion Wayland (labwc).
+# spice-vdagent solo habla X11: deja lo copiado en el anfitrion en Xwayland y lee de ahi.
+# wlroots solo sincroniza Xwayland y Wayland cuando una ventana X11 tiene el foco,
+# asi que este bucle copia el texto de un lado al otro.
+# shortcut: solo texto y sondeo cada 1 s; si hacen falta imagenes o inmediatez, usar clipnotify.
+systemd-detect-virt -q || exit 0
+last=""
+while sleep 1; do
+  w=$(timeout 1 wl-paste -n -t text 2>/dev/null)
+  x=$(timeout 1 xclip -o -selection clipboard 2>/dev/null)
+  if [ -n "$w" ] && [ "$w" != "$last" ]; then
+    printf '%s' "$w" | xclip -selection clipboard
+    last=$w
+  elif [ -n "$x" ] && [ "$x" != "$last" ]; then
+    printf '%s' "$x" | wl-copy
+    last=$x
+  fi
+done
