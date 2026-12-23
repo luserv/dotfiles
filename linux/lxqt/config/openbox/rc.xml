@@ -462,7 +462,7 @@
       <action name="Execute"><command>omarchy-cut</command></action>
     </keybind>
     <keybind key="W-C-v">
-      <action name="Execute"><command>__HOME__/.local/bin/clipboard-rofi</command></action>
+      <action name="Execute"><command>__HOME__/.local/bin/clipboard-walker</command></action>
     </keybind>
     <keybind key="C-S-c">
       <action name="Execute"><command>omarchy-copy</command></action>
@@ -996,6 +996,13 @@
 -->
   <application class="*">
     <decor>no</decor>
+  </application>
+  <!-- Walker (portapapeles): centrado al abrirse; en X11 no se centra solo. -->
+  <application class="walker">
+    <position force="yes">
+      <x>center</x>
+      <y>center</y>
+    </position>
   </application>
   </applications>
 </openbox_config>

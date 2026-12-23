@@ -33,6 +33,7 @@ sddm
 starship
 sxhkd
 ttf-jetbrains-mono-nerd
+walker
 wiremix
 wireplumber
 wmctrl

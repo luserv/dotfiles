@@ -87,7 +87,7 @@ En la sesión de LXQt los atajos activos están en `linux/lxqt/config/lxqt/globa
 |---|---|
 | `Super+C` / `Super+V` / `Super+X` | Copiar / pegar / cortar universal (`omarchy-copy`, `omarchy-paste`, `omarchy-cut`) |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` / `Ctrl+Shift+X` | Lo mismo con `Ctrl+Shift` |
-| `Super+Ctrl+V` | Historial del portapapeles (`clipboard-rofi`: `greenclip` en rofi con miniaturas de las imágenes) |
+| `Super+Ctrl+V` | Historial del portapapeles (`clipboard-walker`: `greenclip` en Walker con vista previa de imágenes) |
 
 ## Zoom de pantalla
 

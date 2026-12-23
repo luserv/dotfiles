@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Walker (servicio)
+Exec=sh -c "sleep 1 && walker --gapplication-service"
+X-GNOME-Autostart-enabled=true

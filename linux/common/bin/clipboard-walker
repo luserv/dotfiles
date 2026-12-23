@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Historial del portapapeles: greenclip -> menu Lua de Elephant
+# (~/.config/elephant/menus/greenclip.lua) -> Walker, con vista previa de las imagenes.
+# Elephant y Walker quedan residentes para que abra al instante, como en Omarchy.
+pgrep -x elephant >/dev/null || setsid -f elephant >/dev/null 2>&1
+if ! pgrep -f 'walker --gapplication-service' >/dev/null; then
+  setsid -f walker --gapplication-service >/dev/null 2>&1
+  sleep 0.5
+fi
+exec walker --width 600 --minheight 400 --maxheight 400 -m menus:greenclip

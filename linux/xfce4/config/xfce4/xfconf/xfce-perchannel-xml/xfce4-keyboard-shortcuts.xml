@@ -120,7 +120,7 @@
       </property>
       <property name="&lt;Control&gt;&lt;Shift&gt;v" type="string" value="omarchy-paste"/>
       <property name="&lt;Super&gt;x" type="string" value="omarchy-cut"/>
-      <property name="&lt;Super&gt;&lt;Ctrl&gt;v" type="string" value="__HOME__/.local/bin/clipboard-rofi"/>
+      <property name="&lt;Super&gt;&lt;Ctrl&gt;v" type="string" value="__HOME__/.local/bin/clipboard-walker"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;c" type="string" value="omarchy-copy"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;x" type="string" value="omarchy-cut"/>
       <property name="&lt;Super&gt;w" type="string" value="wmctrl -c :ACTIVE:"/>
