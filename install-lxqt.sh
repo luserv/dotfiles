@@ -30,5 +30,14 @@ printf '[Autologin]\nUser=%s\nSession=lxqt.desktop\n' "$USER" | sudo tee /etc/sd
 sudo cp -rT "$DEST/linux/system/sddm-themes/material-you" /usr/share/sddm/themes/material-you
 sudo cp "$DEST/linux/system/sddm.conf.d/z-cachyos-sddm.conf" /etc/sddm.conf.d/
 
+# Limine: arrancar sin esperar en el menu (limine-entry-tool conserva esta linea).
+for conf in $(sudo find /boot -maxdepth 4 -name limine.conf 2>/dev/null); do
+  if sudo grep -q '^timeout:' "$conf"; then
+    sudo sed -i 's/^timeout:.*/timeout: 0/' "$conf"
+  else
+    sudo sed -i '1i timeout: 0' "$conf"
+  fi
+done
+
 echo ""
 echo "Listo. Reinicia (sudo reboot) y elige la sesion LXQt en SDDM."

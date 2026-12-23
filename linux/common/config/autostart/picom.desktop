@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=Picom
-Exec=picom -b
+Exec=sh -c "if systemd-detect-virt -q; then picom -b --backend xrender; else picom -b; fi"
 X-GNOME-Autostart-enabled=true
