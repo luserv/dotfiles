@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Instala LXQt + Openbox con estos dotfiles en un CachyOS/Arch recien instalado.
+# Uso (un solo comando, como usuario normal):
+#   curl -fsSL https://raw.githubusercontent.com/luserv/dotfiles/main/install-lxqt.sh | bash
+set -euo pipefail
+
+REPO_URL="https://github.com/luserv/dotfiles.git"
+DEST="${DOTFILES_DIR:-$HOME/dotfiles}"
+
+if [ "$(id -u)" -eq 0 ]; then
+  echo "error: no ejecutes este script como root; usa tu usuario normal." >&2
+  exit 1
+fi
+
+sudo pacman -Syu --needed --noconfirm git
+
+if [ -d "$DEST/.git" ]; then
+  git -C "$DEST" pull --ff-only
+else
+  git clone "$REPO_URL" "$DEST"
+fi
+
+sudo pacman -S --needed --noconfirm - < "$DEST/linux/packages/lxqt-openbox.txt"
+"$DEST/install-linux.sh" --env lxqt
+sudo systemctl enable sddm
+
+echo ""
+echo "Listo. Reinicia (sudo reboot) y elige la sesion LXQt en SDDM."

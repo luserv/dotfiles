@@ -27,10 +27,11 @@ qt6ct
 rofi
 scrot
 sddm
+starship
 sxhkd
 ttf-jetbrains-mono-nerd
-wireplumber
 wiremix
+wireplumber
 wmctrl
 xclip
 xdg-terminal-exec

@@ -19,6 +19,12 @@ cd dotfiles
 ./install-linux.sh             # o: ./install-linux.sh --env lxqt
 ```
 
+**LXQt + Openbox en un equipo nuevo** (instala paquetes, enlaza la configuración y activa SDDM):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/luserv/dotfiles/main/install-lxqt.sh | bash
+```
+
 Detalles de Linux (entornos, atajos, herramientas): [linux/README.md](linux/README.md).
 
 ## Windows 11
