@@ -43,7 +43,7 @@ En la sesión de LXQt los atajos activos están en `linux/lxqt/config/lxqt/globa
 | Atajo | Acción |
 |---|---|
 | `Super+Return` | Terminal (kitty) |
-| `Super+Espacio`, `Super+Alt+Espacio` | Lanzador de aplicaciones (rofi, con tema Tokyo Night) |
+| `Super+Espacio`, `Super+Alt+Espacio`, `Super+R`, `Alt+F3` | Lanzador de aplicaciones (Walker vía `walker-launch -m desktopapplications`) |
 | `Super+R` | `xfce4-appfinder` |
 | `Super+B` / `Super+Shift+B` | Navegador / navegador en modo privado |
 | `Super+E`, `Ctrl+Alt+F` | Gestor de archivos (nemo) |

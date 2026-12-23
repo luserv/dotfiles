@@ -21,9 +21,9 @@ else
 fi
 
 sudo pacman -S --needed --noconfirm - < "$DEST/linux/packages/lxqt-openbox.txt"
-# Portapapeles (greenclip + Elephant para Walker): solo estan en AUR. paru viene del repo de CachyOS.
+# Walker (lanzador y portapapeles): greenclip y Elephant solo estan en AUR. paru viene del repo de CachyOS.
 sudo pacman -S --needed --noconfirm paru
-paru -S --needed --noconfirm --skipreview greenclip elephant-bin elephant-menus-bin
+paru -S --needed --noconfirm --skipreview greenclip elephant-bin elephant-menus-bin elephant-desktopapplications-bin
 "$DEST/install-linux.sh" --env lxqt
 sudo systemctl enable sddm
 # Autologin en la sesion LXQt, igual que en el equipo de origen.

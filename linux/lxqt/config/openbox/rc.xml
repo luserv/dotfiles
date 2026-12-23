@@ -402,7 +402,7 @@
       <action name="Execute"><command>sh -c '1password 2&gt;/dev/null || keepassxc 2&gt;/dev/null || true'</command></action>
     </keybind>
     <keybind key="W-A-space">
-      <action name="Execute"><command>rofi -show drun -config __HOME__/.config/rofi/config.rasi</command></action>
+      <action name="Execute"><command>__HOME__/.local/bin/walker-launch -m desktopapplications</command></action>
     </keybind>
     <keybind key="W-10">
       <action name="Execute"><command>wmctrl -s 9</command></action>
@@ -426,7 +426,7 @@
       <action name="Execute"><command>sh -c 'xdotool key ctrl+0 2&gt;/dev/null || true'</command></action>
     </keybind>
     <keybind key="W-space">
-      <action name="Execute"><command>rofi -show drun -theme __HOME__/.config/rofi/serpantinum.rasi</command></action>
+      <action name="Execute"><command>__HOME__/.local/bin/walker-launch -m desktopapplications</command></action>
     </keybind>
     <keybind key="W-b">
       <action name="Execute"><command>exo-open --launch WebBrowser</command></action>

@@ -57,7 +57,7 @@
       <property name="&lt;Super&gt;&lt;Shift&gt;f" type="string" value="nemo"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;d" type="string" value="xdg-terminal-exec -e lazydocker 2&gt;/dev/null || xdg-terminal-exec"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;slash" type="string" value="1password 2&gt;/dev/null || keepassxc 2&gt;/dev/null || true"/>
-      <property name="&lt;Super&gt;&lt;Alt&gt;space" type="string" value="rofi -show drun -config ~/.config/rofi/config.rasi"/>
+      <property name="&lt;Super&gt;&lt;Alt&gt;space" type="string" value="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
       <property name="&lt;Super&gt;10" type="string" value="wmctrl -s 9"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;10" type="string" value="wmctrl -r :ACTIVE: -t 9"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;Page_Up" type="string" value="wmctrl -r :ACTIVE: -t $(wmctrl -d | awk &apos;/\*/ {print (($1+1)%10)}&apos;)"/>
@@ -66,7 +66,7 @@
       <property name="&lt;Super&gt;&lt;Ctrl&gt;z" type="string" value="xdotool key ctrl+plus 2&gt;/dev/null || true"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;&lt;Alt&gt;z" type="string" value="xdotool key ctrl+0 2&gt;/dev/null || true"/>
       <property name="&lt;Alt&gt;Print" type="string" value="scrot -u"/>
-      <property name="&lt;Super&gt;space" type="string" value="rofi -show drun -theme __HOME__/.config/rofi/serpantinum.rasi"/>
+      <property name="&lt;Super&gt;space" type="string" value="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
       <property name="&lt;Super&gt;&lt;Ctrl&gt;l" type="string" value="xflock4"/>
       <property name="&lt;Super&gt;e" type="string" value="ski"/>
@@ -308,7 +308,7 @@
     <value type="string" value="commands"/>
   </property>
   <property name="custom" type="empty">
-    <property name="ab39dd85-c8ec-477b-a303-852f35a5c831" type="string" value="rofi -show drun -config ~/.config/rofi/config.rasi"/>
+    <property name="ab39dd85-c8ec-477b-a303-852f35a5c831" type="string" value="__HOME__/.local/bin/walker-launch -m desktopapplications"/>
     <property name="displays.xml" type="empty">
       <property name="70db498f-6170-44d8-bb9f-65d1b44c3645" type="string" value="&lt;Super&gt;space"/>
     </property>
