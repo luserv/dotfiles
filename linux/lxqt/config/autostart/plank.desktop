@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=Plank
-Exec=sh -c "sleep 2 && dconf load /net/launchpad/plank/docks/dock1/ < ~/.config/plank/dock1.dconf; plank"
+Exec=sh -c "sleep 2 && dconf load /net/launchpad/plank/docks/dock1/ < ~/.config/plank/dock1.dconf; mkdir -p ~/.config/plank/dock1/launchers && cp --remove-destination ~/.config/plank/launchers/*.dockitem ~/.config/plank/dock1/launchers/; plank"
 X-GNOME-Autostart-enabled=true

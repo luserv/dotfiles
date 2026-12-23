@@ -1,6 +1,6 @@
 [/]
 alignment='center'
-dock-items=['chromium.dockitem', 'kitty.dockitem', 'ski.dockitem']
+dock-items=['chromium.dockitem', 'kitty.dockitem']
 hide-mode='intelligent'
 icon-size=48
 position='left'
