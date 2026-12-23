@@ -1,4 +1,5 @@
 [Desktop Entry]
+NotShowIn=labwc;
 Type=Application
 Name=Force xfwm4 SSD on CSD apps
 Exec=__HOME__/.local/bin/force-ssd-chromium

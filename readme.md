@@ -25,6 +25,8 @@ cd dotfiles
 curl -fsSL https://raw.githubusercontent.com/luserv/dotfiles/main/install-lxqt.sh | bash
 ```
 
+Entra por autologin en **LXQt** (X11, Openbox). La alternativa Wayland es la sesión **LXQt (Wayland)**, con labwc; se elige en SDDM. En ella no arrancan picom, plank, greenclip, sxhkd ni los scripts de `xdotool` (`NotShowIn=labwc`), y el portapapeles usa el proveedor `clipboard` de Elephant.
+
 Detalles de Linux (entornos, atajos, herramientas): [linux/README.md](linux/README.md).
 
 ## Windows 11

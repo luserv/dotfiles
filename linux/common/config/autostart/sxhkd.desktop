@@ -1,4 +1,5 @@
 [Desktop Entry]
+NotShowIn=labwc;
 Type=Application
 Name=sxhkd
 Exec=sxhkd

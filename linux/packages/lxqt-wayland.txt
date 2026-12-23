@@ -1,0 +1,4 @@
+labwc
+lxqt-wayland-session
+swaybg
+wl-clipboard

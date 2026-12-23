@@ -1,4 +1,5 @@
 [Desktop Entry]
+NotShowIn=labwc;
 Type=Application
 Name=Zoom Width Clamp
 Comment=Keeps Zoom windows within the monitor width so the chat/participants panel stays visible

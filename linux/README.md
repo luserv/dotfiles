@@ -10,7 +10,7 @@ Este repositorio cubre Windows 11 (raíz del repo, `terminal.ps1`) y Linux (esta
 |---|---|
 | `linux/common/{config,home,bin}/` | Compartido por todos los entornos: `~/.config/` (misma ruta relativa), `~/` (por ejemplo `.bashrc`) y `~/.local/bin/` |
 | `linux/xfce4/{config,bin}/` | Solo XFCE4 (xfconf, scripts `xfce-*`) |
-| `linux/lxqt/config/` | Solo LXQt (`~/.config/lxqt`: atajos globales, sesión, energía) |
+| `linux/lxqt/config/` | Solo LXQt (`~/.config/lxqt`: atajos globales, sesión, energía; `openbox` para X11 y `labwc` para la sesión Wayland) |
 | `linux/hyprland/config/` | Solo Hyprland (`~/.config/hypr`) |
 | `linux/system/` | Archivos de sistema (`/etc`); **no** los enlaza el instalador, ver [Hotspot WiFi](#hotspot-wifi) |
 | `linux/packages/` | Listas informativas: `pacman-explicit.txt` y `aur.txt` |

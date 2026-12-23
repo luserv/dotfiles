@@ -1,4 +1,5 @@
 [Desktop Entry]
+NotShowIn=labwc;
 Type=Application
 Name=Picom
 Exec=sh -c "if systemd-detect-virt -q; then picom -b --backend xrender; else picom -b; fi"

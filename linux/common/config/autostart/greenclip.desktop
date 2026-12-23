@@ -1,4 +1,5 @@
 [Desktop Entry]
+NotShowIn=labwc;
 Type=Application
 Name=Greenclip
 Exec=greenclip daemon

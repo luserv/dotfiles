@@ -21,10 +21,14 @@ else
 fi
 
 sudo pacman -S --needed --noconfirm - < "$DEST/linux/packages/lxqt-openbox.txt"
+# Alternativa Wayland: sesion "LXQt (Wayland)" con labwc, elegible en SDDM.
+sudo pacman -S --needed --noconfirm - < "$DEST/linux/packages/lxqt-wayland.txt"
 # Walker (lanzador y portapapeles): greenclip y Elephant solo estan en AUR. paru viene del repo de CachyOS.
 sudo pacman -S --needed --noconfirm paru
-paru -S --needed --noconfirm --skipreview greenclip elephant-bin elephant-menus-bin elephant-desktopapplications-bin
+paru -S --needed --noconfirm --skipreview greenclip elephant-bin elephant-menus-bin elephant-desktopapplications-bin elephant-clipboard-bin
 "$DEST/install-linux.sh" --env lxqt
+# labwc: el repo solo trae rc.xml; el resto (autostart con el fondo, menu, tema) sale de LXQt.
+cp -rn /usr/share/lxqt/wayland/labwc "$HOME/.config/"
 sudo systemctl enable sddm
 # Autologin en la sesion LXQt, igual que en el equipo de origen.
 sudo mkdir -p /etc/sddm.conf.d
