@@ -1,5 +1,6 @@
 bluetui
 btop
+chromium
 conky
 exo
 fish

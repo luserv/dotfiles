@@ -1,0 +1,9 @@
+[/]
+alignment='center'
+dock-items=['chromium.dockitem', 'kitty.dockitem', 'ski.dockitem']
+hide-mode='intelligent'
+icon-size=48
+position='left'
+theme='Transparent'
+zoom-enabled=true
+zoom-percent=150
