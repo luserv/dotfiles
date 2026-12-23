@@ -26,6 +26,9 @@ sudo systemctl enable sddm
 # Autologin en la sesion LXQt, igual que en el equipo de origen.
 sudo mkdir -p /etc/sddm.conf.d
 printf '[Autologin]\nUser=%s\nSession=lxqt.desktop\n' "$USER" | sudo tee /etc/sddm.conf.d/autologin.conf >/dev/null
+# Tema material-you (sin las fuentes Google Sans; usa Roboto/Inter/sans como respaldo).
+sudo cp -rT "$DEST/linux/system/sddm-themes/material-you" /usr/share/sddm/themes/material-you
+sudo cp "$DEST/linux/system/sddm.conf.d/z-cachyos-sddm.conf" /etc/sddm.conf.d/
 
 echo ""
 echo "Listo. Reinicia (sudo reboot) y elige la sesion LXQt en SDDM."
