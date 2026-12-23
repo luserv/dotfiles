@@ -1,9 +1,11 @@
+adw-gtk-theme
 bluetui
 btop
 chromium
 conky
 exo
 fish
+gnome-themes-extra
 jq
 kitty
 libnotify
@@ -35,6 +37,7 @@ wiremix
 wireplumber
 wmctrl
 xclip
+xdg-desktop-portal-gtk
 xdg-terminal-exec
 xdotool
 xorg-server
