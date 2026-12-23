@@ -44,7 +44,7 @@ Comportamiento:
 | Script | Qué hace |
 |---|---|
 | `theme-toggle [light\|dark]` | Alterna `adw-gtk3` y `Papirus` claro/oscuro en GTK3/4, `gsettings` y ski; tiene entrada en rofi |
-| `clipboard-menu` | Historial de `greenclip` en kitty con `fzf` y vista previa de imágenes (`Super+Ctrl+V`) |
+| `clipboard-rofi` | Historial de `greenclip` en rofi con miniaturas de las imágenes (`Super+Ctrl+V`) |
 | `wallpaper-picker` | Elige el fondo con miniaturas en rofi y lo aplica con `feh`; `--restore` lo reaplica al iniciar sesión |
 | `center-window` | Centra la ventana activa en su monitor (`Super+Home`) |
 | `resize-edge` | Mueve un borde de la ventana activa; con paso negativo la encoge (`Super+Shift` y `Super+Ctrl+Shift` con flechas) |
