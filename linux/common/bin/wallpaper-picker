@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Elige el fondo de pantalla con miniaturas en rofi y lo aplica con feh.
-# Uso: wallpaper-picker            abre el selector
-#      wallpaper-picker --restore  reaplica el ultimo fondo (para el autostart)
+# Elige el fondo de pantalla en Walker (menu Lua de Elephant
+# ~/.config/elephant/menus/wallpapers.lua, con miniaturas y vista previa) y lo aplica con feh.
+# Uso: wallpaper-picker              abre el selector
+#      wallpaper-picker --set IMAGEN aplica IMAGEN y la recuerda (lo llama el menu)
+#      wallpaper-picker --restore    reaplica el ultimo fondo (para el autostart)
 set -u
 dir=${WALLPAPER_DIR:-$HOME/.cache/serpantinum-wallpapers/images}
 thumbs=$HOME/.cache/wallpaper-thumbs
@@ -13,6 +15,12 @@ if [ "${1:-}" = "--restore" ]; then
   exec feh --bg-fill "$img"
 fi
 
+if [ "${1:-}" = "--set" ]; then
+  [ -f "${2:-}" ] || exit 1
+  feh --bg-fill "$2" && printf '%s\n' "$2" > "$state"
+  exit
+fi
+
 mkdir -p "$thumbs"
 # Crea las miniaturas que falten (en paralelo, solo la primera vez).
 find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
@@ -22,14 +30,4 @@ find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '
   done |
   xargs -0 -r -P 4 -I{} sh -c 'f=$1; vipsthumbnail "$f" -s 400x225 --smartcrop attention -o "$2/%s.jpg" >/dev/null 2>&1' _ {} "$thumbs"
 
-choice=$(find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort |
-  while IFS= read -r f; do
-    n=$(basename "${f%.*}")
-    printf '%s\0icon\x1f%s\n' "$n" "$thumbs/$n.jpg"
-  done | rofi -dmenu -i -show-icons -p "Fondo" -theme "$HOME/.config/rofi/serpantinum.rasi" \
-    -theme-str 'window { width: 1180px; } listview { columns: 3; lines: 3; spacing: 12px; } element { orientation: vertical; padding: 8px; } element-icon { size: 11em; horizontal-align: 0.5; } element-text { horizontal-align: 0.5; } entry { placeholder: "Buscar fondos..."; }') || exit 0
-
-[ -n "$choice" ] || exit 0
-img=$(find "$dir" -maxdepth 1 -type f -name "$choice.*" | head -1)
-[ -f "$img" ] || exit 1
-feh --bg-fill "$img" && printf '%s\n' "$img" > "$state"
+exec "$HOME/.local/bin/walker-launch" -m menus:wallpapers

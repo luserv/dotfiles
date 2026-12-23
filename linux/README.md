@@ -43,10 +43,10 @@ Comportamiento:
 
 | Script | Qué hace |
 |---|---|
-| `theme-toggle [light\|dark]` | Alterna `adw-gtk3` y `Papirus` claro/oscuro en GTK3/4, `gsettings` y ski; tiene entrada en rofi |
+| `theme-toggle [light\|dark]` | Alterna `adw-gtk3` y `Papirus` claro/oscuro en GTK3/4, `gsettings` y ski; tiene entrada en el lanzador |
 | `clipboard-walker` | Historial de `greenclip` en Walker (vía un menú de Elephant) con vista previa de imágenes (`Super+Ctrl+V`) |
 | `walker-launch` | Abre Walker (lanzador de apps con `-m desktopapplications`); arranca Elephant y el servicio de Walker si no están |
-| `wallpaper-picker` | Elige el fondo con miniaturas en rofi y lo aplica con `feh`; `--restore` lo reaplica al iniciar sesión |
+| `wallpaper-picker` | Elige el fondo en Walker (menú de Elephant `wallpapers.lua`, con miniaturas y vista previa) y lo aplica con `feh`; `--restore` lo reaplica al iniciar sesión |
 | `center-window` | Centra la ventana activa en su monitor (`Super+Home`) |
 | `resize-edge` | Mueve un borde de la ventana activa; con paso negativo la encoge (`Super+Shift` y `Super+Ctrl+Shift` con flechas) |
 | `tile-third`, `ws-cycle`, `power-menu`, `serp-lock` | Tiling, cambio de workspace, menú de apagado y bloqueo (ver [`docs/`](docs/README.md)) |
@@ -58,8 +58,8 @@ Permite usar `wlan0` como hotspot mientras el internet llega por ethernet. Al el
 Piezas (las tres primeras las enlaza `install-linux.sh`):
 
 - `linux/common/config/networkmanager-dmenu/config.ini`: apunta `dmenu_command` al wrapper. Usa `__HOME__`: el instalador lo sustituye por tu `$HOME`.
-- `linux/common/home/.local/share/nmdm-wrapper/rofi`: wrapper que intercepta las líneas `...:Hotspot`. Se llama `rofi` a propósito para que `networkmanager_dmenu` siga pasándole sus flags de rofi.
-- `linux/common/bin/hotspot-menu`: el submenú (requiere `rofi`, `kitty`, `qrencode`, `libnotify`).
+- `linux/common/home/.local/share/nmdm-wrapper/walker`: wrapper que intercepta las líneas `...:Hotspot`. Se llama `walker` a propósito para que `networkmanager_dmenu` le pase sus flags de Walker; traduce las de versiones viejas (`-k`, `-y`) y abre `walker-launch`.
+- `linux/common/bin/hotspot-menu`: el submenú (requiere `walker`, `alacritty`, `qrencode`, `libnotify`).
 - `linux/system/NetworkManager/dispatcher.d/90-hotspot-forward`: reglas de `DOCKER-USER` para que Docker no descarte el reenvío del hotspot.
 
 Pasos manuales (requieren `sudo`; el instalador se niega a correr como root):
@@ -120,10 +120,10 @@ No se usa `caffeine-ng`: su icono necesita una bandeja del sistema y este setup 
 
 ## Menú de apagado
 
-`Super+Shift+Q` abre un menú de rofi con Lock, Log out, Suspend, Reboot y Shut down. Log out, Reboot y Shut down piden confirmación (Yes/No) antes de ejecutarse.
+`Super+Shift+Q` abre un menú de Walker (modo dmenu) con Lock, Log out, Suspend, Reboot y Shut down. Log out, Reboot y Shut down piden confirmación (Yes/No) antes de ejecutarse.
 
 - `linux/common/bin/power-menu`: el script. Usa `xflock4` y `xfce4-session-logout`.
-- `linux/common/config/rofi/power-menu.rasi`: tema compacto sobre `theme.rasi` (Tokyo Night). Los iconos son glifos de Nerd Font, así que necesitas una fuente Nerd Font en rofi.
+- Los iconos son glifos de Nerd Font, así que Walker necesita una fuente Nerd Font para mostrarlos.
 
 ## Qué se excluye por privacidad
 

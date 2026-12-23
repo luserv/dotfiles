@@ -4,14 +4,13 @@ Scripts de `linux/common/bin/` (se enlazan a `~/.local/bin/`) y las configuracio
 
 ## Menú de apagado
 
-`Super+Shift+Q` abre un menú de rofi con **Lock**, **Log out**, **Suspend**, **Reboot** y **Shut down**. Log out, Reboot y Shut down piden confirmación (Yes/No) antes de ejecutarse.
+`Super+Shift+Q` abre un menú de Walker (modo dmenu) con **Lock**, **Log out**, **Suspend**, **Reboot** y **Shut down**. Log out, Reboot y Shut down piden confirmación (Yes/No) antes de ejecutarse.
 
 | Archivo | Función |
 |---|---|
 | `linux/common/bin/power-menu` | El script. Usa `xflock4` y `xfce4-session-logout` |
-| `linux/common/config/rofi/power-menu.rasi` | Tema compacto sobre `theme.rasi` (Tokyo Night) |
 
-Los iconos son glifos de Nerd Font escritos como escapes Unicode (`$''`), así que el script queda en ASCII. Rofi necesita una fuente Nerd Font para mostrarlos.
+Los iconos son glifos de Nerd Font escritos como escapes Unicode (`$''`), así que el script queda en ASCII. Walker necesita una fuente Nerd Font para mostrarlos.
 
 ## Bluetooth
 

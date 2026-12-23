@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# Power menu built on rofi (Tokyo Night theme from ~/.config/rofi).
+# Power menu built on Walker (dmenu mode).
 # Usage: power-menu
-# Requires: rofi, xflock4, xfce4-session-logout.
+# Requires: walker (via walker-launch), xflock4, xfce4-session-logout.
 set -u
-
-THEME="$HOME/.config/rofi/power-menu.rasi"
 
 # Nerd Font glyphs written as escapes so the file stays plain ASCII.
 LOCK=$'  Lock'
@@ -15,18 +13,18 @@ SHUTDOWN=$'  Shut down'
 NO=$'  No'
 YES=$'  Yes'
 
-rofi_menu() {
-  rofi -dmenu -i -no-custom -p "$1" -theme "$THEME" "${@:2}"
+menu() {
+  "$HOME/.local/bin/walker-launch" --dmenu -p "$1"
 }
 
 # confirm <action label>: returns 0 only when the user picks "Yes".
 confirm() {
   local answer
-  answer=$(printf '%s\n' "$NO" "$YES" | rofi_menu "$1?" -selected-row 0)
+  answer=$(printf '%s\n' "$NO" "$YES" | menu "$1?")
   [ "$answer" = "$YES" ]
 }
 
-choice=$(printf '%s\n' "$LOCK" "$LOGOUT" "$SUSPEND" "$REBOOT" "$SHUTDOWN" | rofi_menu "Power")
+choice=$(printf '%s\n' "$LOCK" "$LOGOUT" "$SUSPEND" "$REBOOT" "$SHUTDOWN" | menu "Power")
 
 case "$choice" in
   "$LOCK") xflock4 ;;

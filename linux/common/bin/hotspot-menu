@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rofi submenu for a NetworkManager hotspot: toggle, rename, change password, show QR.
+# Walker submenu for a NetworkManager hotspot: toggle, rename, change password, show QR.
 # Usage: hotspot-menu [connection-name]
 set -euo pipefail
 
@@ -12,7 +12,10 @@ is_active() { nmcli -t -f NAME connection show --active | rg -qx -F "$CON"; }
 # Escape the characters that are special in the WIFI: QR payload.
 esc() { sed -e 's/[\\;,:"]/\\&/g' <<<"$1"; }
 
-prompt_text() { rofi -dmenu -p "$1" -l 0 "${@:2}" </dev/null; }
+WALKER="$HOME/.local/bin/walker-launch"
+
+# Free-text prompt; Walker exits 130 when cancelled.
+prompt_text() { "$WALKER" -I -p "$1" "${@:2}" </dev/null; }
 
 reapply() { is_active && nmcli connection up "$CON" >/dev/null || true; }
 
@@ -48,7 +51,7 @@ change_name() {
 
 change_password() {
     local pass
-    pass=$(prompt_text "New password (min 8)" -password) || exit 0
+    pass=$(prompt_text "New password (min 8)" -x) || exit 0
     if [ "${#pass}" -lt 8 ]; then
         notify-send "Hotspot" "Password must have at least 8 characters"
         exit 1
@@ -61,7 +64,7 @@ change_password() {
 if is_active; then toggle_label="Turn off"; else toggle_label="Turn on"; fi
 
 choice=$(printf '%s\nChange name\nChange password\nShow QR\n' "$toggle_label" |
-    rofi -dmenu -i -p "Hotspot $CON") || exit 0
+    "$WALKER" --dmenu -p "Hotspot $CON") || exit 0
 case "$choice" in
     "Turn on" | "Turn off") toggle ;;
     "Change name") change_name ;;

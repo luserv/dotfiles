@@ -55,7 +55,7 @@ En la sesión de LXQt los atajos activos están en `linux/lxqt/config/lxqt/globa
 
 | Atajo | Acción |
 |---|---|
-| `Super+Shift+Q` | Menú de apagado (rofi) |
+| `Super+Shift+Q` | Menú de apagado (Walker) |
 | `Super+L`, `Ctrl+Alt+L`, `Super+Ctrl+L` | Bloquear pantalla |
 | `Ctrl+Alt+Supr` | Diálogo estándar de cierre de sesión de XFCE |
 | `Ctrl+Shift+Esc` | Administrador de tareas |
