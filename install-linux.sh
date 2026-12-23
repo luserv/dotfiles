@@ -129,6 +129,9 @@ Listas de paquetes (no se instala nada automaticamente):
   Paquetes oficiales (pacman):
     sudo pacman -S --needed - < "$LINUX_DIR/packages/pacman-explicit.txt"
 
+  Escritorio minimo LXQt + Openbox (para un equipo nuevo):
+    sudo pacman -S --needed - < "$LINUX_DIR/packages/lxqt-openbox.txt"
+
   Paquetes AUR (requiere un helper como paru o yay):
     paru -S --needed - < "$LINUX_DIR/packages/aur.txt"
 
