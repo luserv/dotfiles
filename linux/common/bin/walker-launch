@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # Abre Walker con los argumentos dados (p. ej. -m desktopapplications o -m menus:greenclip).
 # Elephant y el servicio de Walker quedan residentes para que abra al instante, como en Omarchy.
-pgrep -x elephant >/dev/null || setsid -f elephant >/dev/null 2>&1
+# Elephant puede quedar vivo sin socket (p. ej. si otro elephant que salio lo borro):
+# entonces se reinicia, junto con Walker, que aborta al perder la conexion.
+if [ ! -S "${XDG_RUNTIME_DIR:-/run/user/$UID}/elephant/elephant.sock" ]; then
+  pkill -x elephant
+  pkill -f 'walker --gapplication-service'
+  setsid -f elephant >/dev/null 2>&1
+  sleep 0.5
+fi
 if ! pgrep -f 'walker --gapplication-service' >/dev/null; then
   setsid -f walker --gapplication-service >/dev/null 2>&1
   sleep 0.5
