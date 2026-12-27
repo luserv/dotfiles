@@ -1,6 +1,8 @@
 Name = "greenclip"
 NamePretty = "Portapapeles"
 Icon = "edit-paste"
+-- Orden de greenclip (lo mas reciente primero); Elephant ordena alfabeticamente por defecto.
+FixedOrder = true
 
 local cache = "/tmp/greenclip"
 
